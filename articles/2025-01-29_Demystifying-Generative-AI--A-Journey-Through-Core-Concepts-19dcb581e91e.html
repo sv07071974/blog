@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demystifying Generative AI: A Journey Through Core Concepts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Article-specific styles */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+        
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin: 0 0 24px 0;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-author {
+            font-weight: 600;
+            color: #292929;
+        }
+        
+        .article-date {
+            font-weight: 500;
+        }
+        
+        .article-content {
+            font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #292929;
+        }
+        
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+            color: #292929;
+        }
+        
+        .article-content h3 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+        
+        .article-content h4 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .article-content p {
+            margin-bottom: 32px;
+        }
+        
+        .article-content figure {
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .article-content figcaption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #757575;
+            font-style: italic;
+        }
+        
+        .article-content strong {
+            font-weight: 600;
+        }
+        
+        .article-content em {
+            font-style: italic;
+        }
+        
+        .article-content ol,
+        .article-content ul {
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+        
+        .article-content li {
+            margin-bottom: 12px;
+        }
+        
+        .back-to-blog {
+            display: inline-block;
+            margin: 40px 0;
+            text-decoration: none;
+            color: #03a87c;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .back-to-blog:hover {
+            color: #018a67;
+        }
+        
+        .article-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e6e6e6;
+            text-align: center;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-footer a {
+            color: #03a87c;
+            text-decoration: none;
+        }
+        
+        .article-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="../images/profile.png" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="../index.html" class="nav-link active">Articles</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-container">
+            <a href="../index.html" class="back-to-blog">← Back to Articles</a>
+            
+            <article class="article-header">
+                <h1 class="article-title">Demystifying Generative AI: A Journey Through Core Concepts</h1>
+                <div class="article-meta">
+                    <span class="article-author">Santosh Vaidya</span>
+                    <span class="article-date">January 29, 2025</span>
+                    <span class="article-reading-time">12 min read</span>
+                </div>
+            </article>
+
+            <div class="article-content">
+                <p><em>By Santosh Vaidya, edited by GPTs [Deepseek and OpenAI]</em></p>
+
+                <h3><strong>Introduction</strong></h3>
+
+                <p>Generative AI is revolutionizing the way we engage with technology — powering creative content generation, automating complex workflows, and enhancing decision-making processes. Yet, grasping its core principles and real-world applications remains a challenge for many. <strong>Demystifying Generative AI</strong> is designed to break down these intricate concepts into a structured, accessible learning journey.</p>
+
+                <p>This series will explore 12 key concepts of generative AI, from mastering prompt engineering to evaluating model performance. Each article will deliver clear explanations, practical use cases, and best practices, ensuring that whether you are a beginner or an AI enthusiast, you gain valuable insights to build, fine-tune, and assess generative AI models effectively.</p>
+
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*_boo2nPuW5IrD3xNX9q9dg.png" alt="Demystifying Generative AI Visual Overview">
+                </figure>
+
+                <h3><strong>Posts in this Series</strong></h3>
+
+                <ol>
+                    <li>Prompt Engineering — Crafting Prompts That Make AI Sing</li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-01-30_Tokens--The-Hidden-Currency-of-AI-Efficiency-ce73df75e9ce.html" target="_blank">Token Management — Tokens: The Hidden Currency of AI Efficiency</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-02_Dialling-Up-Creativity--How-Temperature-Shapes-AI-Outputs-3c06eee589ba.html" target="_blank">Temperature Control — Dialing Up Creativity: How Temperature Shapes AI Outputs</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-05_Transformers--The-Brains-Behind-Modern-AI-09e35dd1becc.html" target="_blank">Model Architecture — Transformers: The Brains Behind Modern AI</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-07_Teaching-Old-Models-New-Tricks--The-Power-of-Fine-Tuning-in-AI-9294fe0632c6.html" target="_blank">Fine Tuning — Teaching Old Models New Tricks</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-12_Keeping-AI-Safe--Fair--and-Clean--The-Art-of-Content-Filtering-f7eba204350b.html" target="_blank">Content Filtering — Keeping AI Safe, Fair and Clean</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-14_Why-AI-Needs-to-Show-Its-Work--The-Power-of-Chain-of-Thought-Reasoning-ab57625280df.html" target="_blank">Chain of Thought — Why AI Needs to Show Its Work</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-15_From-Words-to-Vectors--How-AI-Understands-Meaning-3e6cc939da02.html" target="_blank">Embeddings — From Words to Vector: How AI Understands Meaning</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-16_memory-limits-how-ai-forgets-and-remembers.html" target="_blank">Context Window — Memory Limits: How AI Forgets(and Remembers)</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-18_supercharging-ai-with-external-knowledge-the-rag-revolution.html" target="_blank">RAG — Supercharging AI with External Knowledge</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-21_structured-outputs-making-ai-play-by-your-rules.html" target="_blank">Output Formatting — Structured Outputs: Making AI Play by Your Rules</a></li>
+                    <li><a href="https://blog.sansmi.org/articles/2025-02-25_how-to-know-if-your-ai-model-is-actually-good.html" target="_blank">Model Evaluation — How to Know if Your AI Model is Actually Good</a></li>
+                </ol>
+
+                <h3><strong>Article 1 — Prompt Engineering</strong></h3>
+
+                <p>Mastering Prompt Engineering: The Art of Asking AI the Right Way</p>
+
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*OFEWs3PDycGLj43zSqRW6w.png" alt="Prompt Engineering: The Secret Sauce to Unlocking AI's Full Potential">
+                    <figcaption><strong>"Prompt Engineering: The Secret Sauce to Unlocking AI's Full Potential"</strong></figcaption>
+                </figure>
+
+                <p><strong>Introduction</strong></p>
+
+                <p><strong>Hook</strong>: <strong>The Magic of the Right Prompt</strong><br>
+                You ask ChatGPT to write a poem about space. The result? A generic rhyme about stars. But when you tweak your prompt to <em>"Write a Shakespearean sonnet about a lonely astronaut on Mars,"</em> suddenly, magic happens. That's the power of <strong>prompt engineering:</strong> the difference between mediocre output and AI brilliance.</p>
+
+                <p><strong>Why This Matters</strong>:<br>
+                In the era of generative AI, your prompts are the <strong>steering wheel</strong>. Whether you're building chatbots, drafting content, or automating workflows, how you ask <strong>determines what you get.</strong></p>
+
+                <p><strong>What Is Prompt Engineering?</strong></p>
+
+                <p><strong>Simple Definition</strong>:</p>
+
+                <p>Prompt engineering is the <strong>art of crafting precise instructions</strong> to guide AI toward high-quality outputs. Think of it as <strong>giving GPS coordinates to an AI</strong> — the clearer the instructions, the better the destination.</p>
+
+                <p><strong>Analogy</strong>:</p>
+
+                <p><em>If AI were a genie, prompt engineering is how you phrase your wish to avoid loopholes like "I want infinite wealth… but not in a cursed coin form."</em></p>
+
+                <p><strong>The Three Pillars of Effective Prompting</strong></p>
+
+                <ol>
+                    <li><strong>Context Design</strong>: Give AI a persona or background for more accurate responses.<br>
+                    <em>Example:</em> "You are a historian specializing in medieval Europe. Explain the significance of the Black Death"</li>
+                    <li><strong>Few-Shot Learning</strong>: Show examples to teach AI how to respond.<br>
+                    <em>Example:</em> Providing translations before asking for a new one.</li>
+                    <li><strong>Chain-of-Thought</strong>: Instruct AI to <em>think step-by-step</em> for complex tasks.<br>
+                    <em>Example:</em> "Calculate the ROI for a $10,000 investment that grew to $15,000 in 2 years. Reason step-by-step, then provide the final answer." Asking the AI to "think step-by-step" for complex tasks.</li>
+                </ol>
+
+                <p><strong>How to write a winning prompt</strong></p>
+
+                <p><strong>Step 1: Start Simple, Then Refine</strong></p>
+
+                <p><strong>Bad prompt:</strong> <em>"Explain quantum physics."</em><br><em>Result: A vague, jargon-heavy paragraph.</em></p>
+
+                <p><strong>Better prompt:</strong> <em>"Explain quantum physics like I'm 10 years old. Use analogies involving toys or games."</em><br><em>Result: A fun, relatable explanation comparing particles to "hide-and-seek champions."</em></p>
+
+                <h3>Step 2: Use Few-Shot Learning (Show Examples)</h3>
+
+                <p>Example 1:<br>
+                <strong>Input:</strong> <em>"Translate 'Hello' to French."</em><br>
+                <strong>Output:</strong> <em>"Bonjour."</em></p>
+
+                <p>Example 2:<br>
+                <strong>Input:</strong> <em>"Translate 'Goodbye' to French."</em><br>
+                <strong>Output:</strong> <em>"Au revoir."</em></p>
+
+                <p>Now, if you ask:<br>
+                <strong>Input:</strong> <em>"Translate 'Thank you' to French."</em><br>
+                <strong>Output:</strong> <em>"Merci."</em></p>
+
+                <h3>Step 3: Use Chain-of-Thought for Complex Tasks</h3>
+
+                <p>For <strong>math or logic problems</strong>, force AI to show its work:</p>
+
+                <p><strong>Prompt:</strong><br>
+                <em>"Calculate the ROI for a $10,000 investment that grew to $15,000 in 2 years. Reason step-by-step, then provide the final answer."</em></p>
+
+                <p><strong>AI's Response:</strong></p>
+
+                <ol>
+                    <li>Profit = $15,000 — $10,000 = $5,000</li>
+                    <li>ROI = (5,000 / 10,000) * 100 = <strong>50%</strong></li>
+                </ol>
+
+                <p><strong>Real-World Applications</strong></p>
+
+                <ul>
+                    <li><strong>Chatbots</strong>: Customer service bots trained to handle refunds with prompts like, "Respond empathetically, then offer a solution."</li>
+                    <li><strong>Content Creation</strong>: Tools like Jasper.ai use prompt engineering to generate blog outlines, ad copy, or even jokes.</li>
+                    <li><strong>Education</strong>: Platforms like Khan Academy craft prompts to generate practice problems with step-by-step solutions.</li>
+                </ul>
+
+                <h3>Common Pitfalls &amp; Best Practices</h3>
+
+                <p>⚠️ <strong>Pitfalls to Avoid:</strong><br>
+                ❌ <em>Vague prompts:</em> "Write something creative." (Too broad!)<br>
+                ❌ <em>Overloading AI:</em> Asking 10 things in one prompt.</p>
+
+                <p><strong>Best Practices:</strong></p>
+
+                <ol>
+                    <li><strong>Iterate &amp; Refine</strong> — Treat prompts like <strong>hypotheses</strong> — test, tweak, repeat.</li>
+                    <li><strong>Role Anchoring</strong> — Start with <strong>"Act as a [scientist/chef/engineer]…"</strong> for more tailored responses.</li>
+                    <li><strong>Use Delimiters</strong> — Organize complex prompts using symbols like <code>```</code> or <code>---</code>.</li>
+                </ol>
+
+                <h3>Top Tools &amp; Resources</h3>
+
+                <p><strong>OpenAI Playground</strong> — Experiment with prompts in real time.<br>
+                <strong>PromptBase</strong> — Marketplace for pre-engineered prompts.<br>
+                <strong>LangChain</strong> — Framework for chaining prompts into workflows.</p>
+
+                <p><strong>Conclusion</strong></p>
+
+                <p>Prompt engineering isn't about "tricking" AI — it's about clear communication. By mastering context, examples, and structure, you turn the AI from a random idea generator into a precision tool.</p>
+
+                <p><strong>Next Up</strong>:<br>
+                <em>"Tokens: The Hidden Currency of AI Efficiency." Learn how to optimize AI responses while minimizing costs.</em></p>
+
+                <p><strong>Call-to-Action</strong></p>
+
+                <p><em>What's the most frustrating prompt you've ever written? Share it below, and I'll help you refine it!</em></p>
+            </div>
+
+            <footer class="article-footer">
+                <p>By <a href="https://medium.com/@vaidyasantosh" target="_blank">Santosh Vaidya</a> on <a href="https://medium.com/p/19dcb581e91e" target="_blank"><time datetime="2025-01-29T18:15:00.177Z">January 29, 2025</time></a>.</p>
+                <p><a href="https://medium.com/@vaidyasantosh/demystifying-generative-ai-a-journey-through-core-concepts-19dcb581e91e" target="_blank">Canonical link</a></p>
+                <p>Exported from <a href="https://medium.com" target="_blank">Medium</a> on November 7, 2025.</p>
+            </footer>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Santosh Vaidya. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

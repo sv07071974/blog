@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supercharging AI with External Knowledge: The RAG Revolution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Article-specific styles */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+        
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin: 0 0 24px 0;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-author {
+            font-weight: 600;
+            color: #292929;
+        }
+        
+        .article-date {
+            font-weight: 500;
+        }
+        
+        .article-content {
+            font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #292929;
+        }
+        
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+            color: #292929;
+        }
+        
+        .article-content h3 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+        
+        .article-content h4 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .article-content p {
+            margin-bottom: 32px;
+        }
+        
+        .article-content figure {
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .article-content figcaption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #757575;
+            font-style: italic;
+        }
+        
+        .article-content strong {
+            font-weight: 600;
+        }
+        
+        .article-content em {
+            font-style: italic;
+        }
+        
+        .article-content ol,
+        .article-content ul {
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+        
+        .article-content li {
+            margin-bottom: 12px;
+        }
+        
+        .article-content pre {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 24px 0;
+        }
+        
+        .article-content code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+        
+        .back-to-blog {
+            display: inline-block;
+            margin: 40px 0;
+            text-decoration: none;
+            color: #03a87c;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .back-to-blog:hover {
+            color: #018a67;
+        }
+        
+        .article-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e6e6e6;
+            text-align: center;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-footer a {
+            color: #03a87c;
+            text-decoration: none;
+        }
+        
+        .article-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="../images/profile.png" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="../index.html" class="nav-link active">Articles</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-container">
+            <a href="../index.html" class="back-to-blog">← Back to Articles</a>
+            
+            <article class="article-header">
+                <h1 class="article-title">Supercharging AI with External Knowledge: The RAG Revolution</h1>
+                <div class="article-meta">
+                    <span class="article-author">Santosh Vaidya</span>
+                    <span class="article-date">February 18, 2025</span>
+                    <span class="article-reading-time" id="reading-time">9 min read</span>
+                </div>
+            </article>
+
+            <div class="article-content">
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*OfbEFqiITgm-2Nfw8zdxfA.png" alt="RAG: The AI Technique that Connects to Live Data">
+                    <figcaption>RAG: The AI Technique that Connects to Live Data</figcaption>
+                </figure>
+
+                <p><strong>Hook</strong>:<br>
+                <em>You ask an AI about the latest COVID-19 variants, and it confidently describes a strain from 2021. Oops. Without external knowledge, even the smartest models become time-capsules. </em><strong><em>RAG</em></strong><em> — the technique that lets AI "Google" facts in real-time to deliver accurate, up-to-date answers.</em></p>
+
+                <p><em>To provide a banking illustration, you ask an AI assistant about </em><strong><em>the current Federal Reserve interest rate</em></strong><em>, and it confidently quotes a rate from </em><strong><em>2019</em></strong><em> — three rate hikes behind reality. Oops. Without external knowledge, even the most advanced AI can become a relic of the past. Enter </em><strong><em>RAG</em></strong><em> — the method that lets AI "look up" real-time data, ensuring your financial insights are both </em><strong><em>accurate </em></strong><em>and </em><strong><em>timely</em></strong><em>.</em></p>
+
+                <p><strong>Why This Matters</strong>:</p>
+
+                <p>RAG (Retrieval-Augmented Generation) merges the creativity of generative AI with the precision of search engines. It's how tools like ChatGPT plugins and medical chatbots pull from databases, documents, or the web to ground responses in reality.</p>
+
+                <p><strong>Regulatory Compliance</strong>: Banking rules change frequently — RAG ensures your AI always references the <strong>latest </strong>regulation texts.</p>
+
+                <p><strong>Market Timeliness</strong>: Whether you're discussing <strong>interest rates</strong>, <strong>currency fluctuations</strong>, or <strong>stock movements</strong>, RAG can fetch <strong>real-time</strong> data.</p>
+
+                <p><strong>Customer Trust</strong>: Nothing erodes trust faster than misinformation. With RAG, your AI can ground its advice in <strong>verified </strong>documents and <strong>reliable</strong> sources.</p>
+
+                <h4>What Is RAG?</h4>
+                <p><strong>Simple Definition</strong>:<br>
+                RAG enhances AI models by letting them retrieve relevant information from external sources (like databases or documents) before generating a response. Instead of relying on static knowledge or memory, the model <strong>retrieves</strong> relevant data from <strong>external sources</strong> (like compliance databases, market data APIs, or even internal policy documents) to craft answers <strong>based on the latest facts</strong>.</p>
+
+                <p><strong>Analogy</strong>:<br>
+                <em>Think of RAG as a student allowed to use a textbook during an exam. Instead of relying on memory alone, they look up facts to craft better answers. Picture a banker with unlimited resources, who not only has </em><strong><em>decades of expertise</em></strong><em> but also can instantly open </em><strong><em>Bloomberg</em></strong><em>, </em><strong><em>Reuters</em></strong><em>, or </em><strong><em>internal research</em></strong><em> archives to verify any detail. That's RAG in a nutshell — it's the difference between a guess and an </em><strong><em>evidence-based</em></strong><em> recommendation.</em></p>
+
+                <h4>Key Components</h4>
+                <p>Focus on three pillars:</p>
+
+                <p>1. <strong>Knowledge Retrieval</strong>: Fetching data from external sources (e.g., Wikipedia, internal docs like <strong>FINRA</strong> regulations, <strong>SEC</strong> filings, or your bank's proprietary <strong>risk models</strong>).</p>
+
+                <p>2. <strong>Document Integration</strong>: Dynamically incorporating retrieved content<strong> </strong>( policy clauses, market quotes) into AI prompts to ensure up-to-date answers.</p>
+
+                <p>3. <strong>Contextual Enhancement</strong>: Blending retrieved facts with generative power so you get <strong>clear</strong> and <strong>relevant</strong> advice, not stale or random responses.</p>
+
+                <h4>How It Works</h4>
+                <p><em>Step 1: Retrieve</em></p>
+
+                <p>Use a <strong>retriever</strong> (e.g., <strong>vector search</strong>) to find relevant documents. Let's say you have an internal database of <strong>Basel III </strong>updates and <strong>recent market data</strong>:</p>
+
+                <pre><code>from langchain.retrievers import FAISS
+from langchain.embeddings import OpenAIEmbeddings
+
+# Your internal doc set: compliance + market updates
+documents = [
+    "Doc1: Basel III final reforms released in 2023, focusing on capital requirements...",
+    "Doc2: Current inflation data suggests a rate hike in Q4 2023..."
+]
+
+embeddings = OpenAIEmbeddings()
+vector_db = FAISS.from_texts(documents, embeddings)
+
+query = "What's the latest on capital requirements and interest rate trends?"
+results = vector_db.similarity_search(query, k=2)</code></pre>
+
+                <p><em>Step 2: Augment</em></p>
+
+                <p>Inject the <strong>retrieved content</strong> into your prompt to ground the model's output:</p>
+
+                <pre><code>context = [doc.page_content for doc in results]
+prompt = f"""
+Answer the query using *only* the context below.
+Context: {context}
+Query: {query}
+"""</code></pre>
+
+                <p><em>Step 3: Generate</em></p>
+
+                <p>Feed the augmented prompt to a language model:</p>
+
+                <pre><code>from langchain.chat_models import ChatOpenAI
+
+llm = ChatOpenAI(temperature=0)
+response = llm.predict(prompt)
+print(response)
+# Output might mention updated capital buffers + Q4 rate hike predictions.</code></pre>
+
+                <h4>Real-World Applications</h4>
+                <p><strong>Healthcare</strong>: IBM Watson Health uses RAG to pull the latest research for treatment recommendations.</p>
+
+                <p><strong>Customer Support</strong>: Intercom's Fin bot retrieves FAQs to resolve billing queries.</p>
+
+                <p><strong>Legal Tech</strong>: Tools like Harvey AI reference case law to draft contracts.</p>
+
+                <p><strong>Treasury & Cash Management:</strong> Retrieve real-time currency exchange rates or central bank announcements. When a corporate client asks for hedging strategies, your AI provides up-to-date solutions.</p>
+
+                <p><strong>Investment Advisory:</strong> An AI advising on stocks or bonds can look up earnings releases, analyst reports, or ESG ratings from data feeds — ensuring clients get advice that's relevant today, not last quarter.</p>
+
+                <p><strong>Risk Assessment</strong>: RAG can pull from internal risk models and external data (like market volatility indicators or credit bureau info) to help credit analysts generate more accurate risk profiles.</p>
+
+                <h4>Challenges & Best Practices</h4>
+                <p><strong>Pitfalls</strong>:</p>
+
+                <p><strong>Garbage In, Garbage Out</strong>: Retrieving irrelevant docs leads to flawed answers.</p>
+
+                <p><strong>Latency</strong>: Searching large databases can slow down responses.</p>
+
+                <p><strong>Pro Tips</strong>:</p>
+
+                <p>1. <strong>Hybrid Search</strong>: Combine keyword + vector search for better recall.</p>
+
+                <p>2. <strong>Chunk Smartly</strong>: Split Split large policy docs or market reports into <strong>thematic</strong> sections — so you retrieve only the relevant pieces. E.g., separate "Capital Requirements" from "Liquidity Coverage Ratios."</p>
+
+                <p>3. <strong>Cache Frequently</strong>: If bankers often ask about "latest interest rates," store frequent responses to speed up retrieval. Leverage a <strong>memory</strong> or <strong>caching</strong> layer to reduce repeated queries..</p>
+
+                <h4>Tools & Resources</h4>
+                <p><strong>LangChain</strong>: Build RAG pipelines with pre-built retrievers and LLMs.</p>
+
+                <p><strong>Pinecone</strong>: Scalable vector database for real-time search.</p>
+
+                <p><strong>Hugging Face Datasets</strong>: Pre-process domain-specific data for retrieval.</p>
+
+                <h4>Conclusion</h4>
+                <p>RAG turns generative AI from a know-it-all into a learn-it-all. By grounding responses in external knowledge, it solves hallucination, obsolescence, and inaccuracy — one retrieval at a time. In the <strong>fast-paced</strong> world of banking — where <strong>interest rates</strong>, <strong>regulations</strong>, and <strong>market dynamics</strong> can shift overnight — RAG ensures your AI stays <strong>grounded</strong>, <strong>accurate</strong>, and <strong>trusted</strong> by both colleagues and clients.</p>
+
+                <p><strong>Next Up</strong>:<br>
+                <em>"Structured Outputs: Making AI Play by Your Rules"</em> (Article 11). Learn how to force AI into JSON, tables, or even poetry!</p>
+
+                <h3>Call-to-Action</h3>
+                <p><em>What knowledge base would you connect to an AI? Share your dream RAG project below, and let's explore how to supercharge our AI with live data!</em></p>
+            </div>
+
+            <div class="article-footer">
+                <p>Published by <a href="#">Santosh Vaidya</a> on February 18, 2025</p>
+                <p><a href="https://medium.com/@vaidyasantosh/supercharging-ai-with-external-knowledge-the-rag-revolution-8fc888d3b814">Originally published on Medium</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Limits: How AI Forgets (and Remembers)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Article-specific styles */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+        
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin: 0 0 24px 0;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-author {
+            font-weight: 600;
+            color: #292929;
+        }
+        
+        .article-date {
+            font-weight: 500;
+        }
+        
+        .article-content {
+            font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #292929;
+        }
+        
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+            color: #292929;
+        }
+        
+        .article-content h3 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+        
+        .article-content h4 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .article-content p {
+            margin-bottom: 32px;
+        }
+        
+        .article-content figure {
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .article-content figcaption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #757575;
+            font-style: italic;
+        }
+        
+        .article-content strong {
+            font-weight: 600;
+        }
+        
+        .article-content em {
+            font-style: italic;
+        }
+        
+        .article-content ol,
+        .article-content ul {
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+        
+        .article-content li {
+            margin-bottom: 12px;
+        }
+        
+        .article-content pre {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 24px 0;
+        }
+        
+        .article-content code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+        
+        .back-to-blog {
+            display: inline-block;
+            margin: 40px 0;
+            text-decoration: none;
+            color: #03a87c;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .back-to-blog:hover {
+            color: #018a67;
+        }
+        
+        .article-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e6e6e6;
+            text-align: center;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-footer a {
+            color: #03a87c;
+            text-decoration: none;
+        }
+        
+        .article-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="../images/profile.png" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="../index.html" class="nav-link active">Articles</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-container">
+            <a href="../index.html" class="back-to-blog">← Back to Articles</a>
+            
+            <article class="article-header">
+                <h1 class="article-title">Memory Limits: How AI Forgets (and Remembers)</h1>
+                <div class="article-meta">
+                    <span class="article-author">Santosh Vaidya</span>
+                    <span class="article-date">February 16, 2025</span>
+                    <span class="article-reading-time" id="reading-time">8 min read</span>
+                </div>
+            </article>
+
+            <div class="article-content">
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*D6GZT-3Int68Hzei-T-O0w.png" alt="Context Window: Understanding AI's Short-Term Memory">
+                    <figcaption>Context Window: Understanding AI's Short-Term Memory</figcaption>
+                </figure>
+
+                <h4>Introduction</h4>
+                <p><strong>Hook: Why AI "Forgets"</strong>?<br>
+                <em>You ask an AI to summarize a 100-page legal contract. It nails the first 10 pages, then starts hallucinating clauses about "unicorn arbitration." Why? Because even the smartest AI has a memory limit — and understanding the </em><strong><em>context window</em></strong><em> is key to keeping it on-task.</em></p>
+
+                <p><strong>Why This Matters</strong>:<br>
+                A model's context window dictates how much information an AI can process at once. If it runs out of "mental space", it forgets earlier points potentially leading to garbled outputs, lost details, and costly mistakes — whether you're drafting code, analysing data, or chatting with customers. By mastering context windows, we can ensure <strong>dialogues</strong> remain intact and <strong>correctly interpreted</strong>.</p>
+
+                <h4>What Is a Context Window?</h4>
+                <p><strong>Simple Definition</strong>:<br>
+                A context window is the maximum number of tokens (text units) an AI model can consider in a single interaction. Exceed it, and the model <strong>"forgets"</strong> earlier content.</p>
+
+                <p><strong>Analogy</strong>:<br>
+                <em>Imagine the context window as a backpack. You can only fit so much inside. Prioritize the essentials, or the AI will toss out old items to make room for new ones.</em> <em>To further simplify think of the context window like a </em><strong><em>briefcase</em></strong><em> filled with important documents. You can only fit </em><strong><em>so many files</em></strong><em> inside at once. If you have more files than it can hold, you'll </em><strong><em>swap out</em></strong><em> older documents to make room — meaning the AI may discard </em><strong><em>crucial details</em></strong><em> from the first sections of your </em><strong><em>credit risk report</em></strong><em> or </em><strong><em>customer's financial history</em></strong><em>.</em></p>
+
+                <h4>Key Components</h4>
+                <p>Focus on three pillars:</p>
+
+                <p>1. <strong>Token Limits</strong>: <br>
+                <strong>Fixed capacity</strong> (e.g., GPT-4 Turbo supports 128k tokens, roughly <strong>300 pages</strong> of text). Think of analyzing a <strong>merger agreement</strong> that's 500 pages long — without chunking, you might lose track mid-analysis.</p>
+
+                <p>2. <strong>Memory Management</strong>: <br>
+                How models <strong>retain or discard</strong> text as new data flows in. If the conversation about <strong>interest rate hedging</strong> gets too long, the AI starts forgetting earlier points about <strong>collateral requirements</strong>..</p>
+
+                <p>3. <strong>Information Retention</strong>: <br>
+                Striking a balance between <strong>previous context</strong> (like <strong>key regulatory guidelines</strong>) and <strong>new inputs</strong> (like <strong>client data</strong>).</p>
+
+                <h4>How It Works</h4>
+                <p><em>Step 1: Token Counting</em></p>
+
+                <p>Use tools like OpenAI's tokenizer to track usage:</p>
+
+                <pre><code>from transformers import GPT2Tokenizer  
+tokenizer = GPT2Tokenizer.from_pretrained("gpt2")  
+text = "Your input text here..."  
+tokens = tokenizer.encode(text)  
+print(f"Token count: {len(tokens)}")  # Keep an eye on that total!</code></pre>
+
+                <p><em>Step 2: Chunk Long Inputs</em></p>
+
+                <p>Split <strong>large documents</strong> (like <strong>annual reports</strong> or <strong>compliance manuals</strong>) into smaller sections. This way, you can feed each chunk into the AI sequentially:</p>
+
+                <pre><code>def chunk_text(text, max_tokens=4000):
+    words = text.split()
+    chunks = []
+    current_chunk = []
+    current_count = 0
+    for word in words:
+        word_tokens = len(tokenizer.encode(word))
+        if current_count + word_tokens > max_tokens:
+            chunks.append(" ".join(current_chunk))
+            current_chunk = []
+            current_count = 0
+        current_chunk.append(word)
+        current_count += word_tokens
+    return chunks</code></pre>
+
+                <p><em>Step 3: Prioritize Critical Context</em></p>
+
+                <p><strong>Put key instructions</strong> at the <strong>beginning</strong> of prompts (models weigh earlier tokens more). For example, if you're analyzing <strong>Basel III requirements</strong>, lead with "Focus on risk-weighted assets and Tier 1 ratios.".</p>
+
+                <p><strong>Use summaries</strong> to remind the AI of previous discussion. E.g., "Previously, we covered sections 1–3 of this credit risk policy."</p>
+
+                <h4>Real-World Applications</h4>
+                <p><strong>Regulatory Summaries<br></strong>
+                Summarize <strong>long compliance documents</strong> (e.g., Dodd-Frank, MiFID II) by breaking them into chunks. The AI can handle <strong>30 pages</strong> at a time, then you <strong>compile</strong> summaries for a complete overview.</p>
+
+                <p><strong>Wealth Management Analytics<br></strong>
+                When analyzing a portfolio of hundreds of assets, the context window can <strong>max out quickly</strong>. Chunking prevents losing track of important details about <strong>sector diversification or interest rate exposure</strong>.</p>
+
+                <p><strong>Trading Strategies<br></strong>
+                Traders might feed <strong>market research, technical indicators</strong>, and <strong>news articles </strong>into an AI for insights. By chunking data, the AI retains <strong>key information</strong> about recent market movements.</p>
+
+                <p><strong>Mergers & Acquisitions<br>
+                Large M&A deals</strong> involve vast legal documents and multiple financial statements. With context windows, the AI can only handle so much at once — so chunk sections like <strong>balance sheets, profit-and-loss statements, or due diligence reports.</strong></p>
+
+                <h4>Challenges & Best Practices</h4>
+                <p><strong>Pitfalls</strong>:<br>
+                <strong>Token Overflow</strong>: Inputs exceeding limits get truncated, leading to incomplete analysis. If you exceed the window, the AI truncates the earliest text. You might lose crucial disclaimers or <strong>risk factors</strong>.</p>
+
+                <p><strong>Context Drift</strong>: The model loses track of the original task as new inputs pile up. As new instructions or text flood in, the AI may forget the original<strong> objective</strong> or <strong>query</strong>.</p>
+
+                <p><strong>Pro Tips</strong>:</p>
+
+                <p>1. <strong>Summarize Strategically</strong>: Use AI to condense prior interactions (e.g., <em>"Summarize the user's main complaint in 50 tokens"</em>).</p>
+
+                <p>2. <strong>External Memory</strong>: Store conversation histories or past context in external databases (e.g., Redis) and pull <strong>only</strong> what's needed into context to stay within token limits.</p>
+
+                <p>3. <strong>Hybrid Approach</strong>: Combine context windows with RAG (Retrieval-Augmented Generation) for dynamic knowledge pulling (teaser for Article 10!).</p>
+
+                <h4>Tools & Resources</h4>
+                <p><strong>LangChain</strong>: Splits and manages long texts for LLMs.</p>
+
+                <p><strong>LlamaIndex</strong>: Optimizes context retrieval from large datasets.</p>
+
+                <p><strong>OpenAI Tokenizer</strong>: Visualize how text converts to tokens — helpful for planning input size.</p>
+
+                <h4>Conclusion</h4>
+                <p>Context windows are <strong>AI's short-term memory</strong> — finite but manageable. By chunking, large data prioritizing crucial details, and summarizing strategically, you ensure AI models remains <strong>focused, accurate, and cost-effective</strong>.</p>
+
+                <p><strong>Next Up</strong>:<br>
+                <em>"</em><strong><em>Supercharging AI with External Knowledge</em></strong><em>"</em> (Week 10). Discover how RAG (Retrieval-Augmented Generation) breaks memory limits by tapping into vast databases!</p>
+
+                <h4>Call-to-Action</h4>
+                <p><em>What's the longest document or conversation you've tossed at an AI? Did it forget halfway? Share your stories below — let's troubleshoot together!</em></p>
+            </div>
+
+            <div class="article-footer">
+                <p>Published by <a href="#">Santosh Vaidya</a> on February 16, 2025</p>
+                <p><a href="https://medium.com/@vaidyasantosh/memory-limits-how-ai-forgets-and-remembers-794d47481f74">Originally published on Medium</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

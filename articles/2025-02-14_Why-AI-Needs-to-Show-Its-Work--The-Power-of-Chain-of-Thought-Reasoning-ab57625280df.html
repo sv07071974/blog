@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why AI Needs to Show Its Work: The Power of Chain-of-Thought Reasoning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Article-specific layout */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin: 0 0 24px 0;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #757575;
+        }
+
+        .article-author {
+            font-weight: 600;
+            color: #292929;
+        }
+
+        .article-date {
+            font-weight: 500;
+        }
+
+        .article-content {
+            font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #292929;
+        }
+
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+            color: #292929;
+        }
+
+        .article-content h3 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .article-content h4 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .article-content p {
+            margin-bottom: 32px;
+        }
+
+        .article-content figure {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .article-content figcaption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #757575;
+            font-style: italic;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+        }
+
+        .article-content pre {
+            background-color: #f6f8fa;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 24px 0;
+        }
+
+        .article-content code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+
+        .back-to-blog {
+            display: inline-block;
+            margin: 40px 0;
+            text-decoration: none;
+            color: #03a87c;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .back-to-blog:hover {
+            color: #018a67;
+        }
+
+        .article-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e6e6e6;
+            text-align: center;
+            font-size: 14px;
+            color: #757575;
+        }
+
+        .article-footer a {
+            color: #03a87c;
+            text-decoration: none;
+        }
+
+        .article-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="../images/profile.png" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="../index.html" class="nav-link active">Articles</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-container">
+            <a href="../index.html" class="back-to-blog">← Back to Articles</a>
+            
+            <article class="article-header">
+                <h1 class="article-title">Why AI Needs to Show Its Work: The Power of Chain-of-Thought Reasoning</h1>
+                <div class="article-meta">
+                    <span class="article-author">Santosh Vaidya</span>
+                    <span class="article-date">February 14, 2025</span>
+                    <span class="article-reading-time" id="reading-time">11 min read</span>
+                </div>
+            </article>
+
+            <div class="article-content">
+                <p><strong>Seventh Article — Chain of Thought</strong></p>
+
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*AZnxEwFMKFoRaa3nA8gmyw.png" alt="Why AI Needs to Show Its Work: The Power of Chain-of-Thought Reasoning">
+                    <figcaption><strong>Why AI Needs to Show Its Work: The Power of Chain-of-Thought Reasoning</strong></figcaption>
+                </figure>
+
+                <p><strong>Hook</strong>:</p>
+
+                <p><em>You ask an AI to solve "If Dheen has 5 apples, gives 2 to Gowri, then buys 7 more, how many apples does he have?" Without chain-of-thought, it spits out "10." With chain-of-thought, it writes:</em></p>
+
+                <ol>
+                    <li>Start with 5 apples.</li>
+                    <li>Subtract 2: 5–2 = 3.</li>
+                    <li>Add 7: 3 + 7 = 10.</li>
+                </ol>
+
+                <p><em>I am a banker, want to give a banking touch :-). Imagine you ask an AI to calculate a client's return on an investment: "Smitha invests $5,000, then deposits another $7,000 after 2 months, ending up with $15,000 after a year. What's her overall ROI?" Without chain-of-thought (CoT), the AI might instantly declare "XX%," leaving you to wonder how it got there. With CoT, it reveals every step — each deposit, each timespan — so you see exactly how it reached its final figure.</em></p>
+
+                <p>Now you know it didn't just guess —<strong> it reasoned.</strong></p>
+
+                <p><strong>Why This Matters</strong>:<br>
+                Chain-of-thought (CoT) transforms AI from a black-box answer machine into a <strong>transparent collaborator</strong>, crucial for:</p>
+
+                <ul>
+                    <li><strong>Regulatory Compliance</strong>: Auditable explanations behind key decisions like credit approvals or risk assessments.</li>
+                    <li><strong>Error Reduction</strong>: Pinpointing mistakes in calculations, from basic ROI to complex derivatives pricing.</li>
+                    <li><strong>Client Trust</strong>: Offering clear, step-by-step reasoning instills confidence in AI-driven advice or reports.</li>
+                </ul>
+
+                <p><strong>What Is Chain-of-Thought?</strong></p>
+
+                <p><strong>Simple Definition</strong>:<br>
+                Chain-of-thought (CoT) is a <strong>prompting technique</strong> that encourages AI to outline <strong>intermediate reasoning steps</strong> before delivering a final answer — akin to a <strong>financial analyst</strong> showing you their workbook, not just their conclusion.</p>
+
+                <p><strong>Analogy</strong>: <strong>A Chef vs. a Finished Dish</strong><br>
+                <em>If an AI is a </em><strong><em>culinary master</em></strong><em>, CoT is the </em><strong><em>recipe</em></strong><em> it follows. Without it, you just get a finished cake. With CoT, you see each ingredient, each mixing step, and can spot where anything might have gone wrong — much like verifying the rationale for a loan recommendation or investment strategy.</em></p>
+
+                <p><strong>Key Components</strong></p>
+
+                <p>Focus on three pillars:</p>
+
+                <ol>
+                    <li><strong>Reasoning Steps</strong>: Break down complex financial tasks — like interest rate calculations or risk modeling — into smaller, logical chunks.</li>
+                    <li><strong>Logical Progression</strong>: Ensure each step (e.g., <em>interest accrual</em>, <em>principal repayment</em>) follows naturally so you can audit every phase.</li>
+                    <li><strong>Intermediate Thoughts</strong>: State assumptions or calculations explicitly to prevent hidden errors in collateral evaluation or projected returns.</li>
+                </ol>
+
+                <p><strong>How It Works</strong></p>
+
+                <p><strong>Step 1: Use CoT Prompts</strong></p>
+
+                <p>Add phrases like <em>"Think step-by-step"</em> or <em>"Show your work"</em> to your prompts.</p>
+
+                <p><em>Basic Prompt</em>:</p>
+
+                <pre><code>Calculate the ROI for a $5,000 investment that grew to $8,000 in 3 years.</code></pre>
+
+                <p><strong>AI Output</strong>: "60% ROI."</p>
+
+                <p><em>CoT Prompt</em>:</p>
+
+                <pre><code>Calculate the ROI for a $5,000 investment that grew to $8,000 in 3 years.
+Reason step-by-step, then state the final answer.</code></pre>
+
+                <p><em>Output</em>:</p>
+
+                <ol>
+                    <li>Profit = 8,000−5,000 = $3,000.</li>
+                    <li>ROI = (3,000/5,000) * 100 = 60%.<br>
+                    <strong>Final Answer: 60%.</strong></li>
+                </ol>
+
+                <h4>Why Care</h4>
+
+                <p>Such <strong>transparency</strong> helps confirm that <strong>interest calculations</strong>, <strong>fees</strong>, or <strong>time value of money</strong> were factored in correctly.</p>
+
+                <p><strong>Step 2: Validate Logic</strong></p>
+
+                <p>With CoT, you can <strong>spot errors</strong> before they become catastrophic:</p>
+
+                <pre><code>If the AI writes: 
+1. Profit = 8,000 + 8,000 + 5,000 = 13,000</code></pre>
+
+                <p>You immediately know it <strong>added</strong> when it should have <strong>subtracted</strong> — preventing a miscalculation that could affect <strong>loan structuring</strong> or <strong>investment reports</strong>.</p>
+
+                <p><strong>Step 3: Combine with Few-Shot Learning</strong></p>
+
+                <p>Provide worked examples to train the AI's reasoning style:</p>
+
+                <p>Example:</p>
+
+                <pre><code>Question: "If a pizza is divided into 8 slices and Ram eats 3, how many are left?"
+Reasoning:
+1. Total slices = 8.
+2. Subtract eaten slices: 8–3 = 5.
+Answer: 5 slices.
+New Question: "A bakery sells 15 cupcakes by noon and bakes 20 more. How many do they have?"</code></pre>
+
+                <p>By showing the AI <strong>simplified examples</strong>, you train it to handle <strong>complex financial</strong> or <strong>accounting</strong> tasks in the same step-by-step manner.</p>
+
+                <p><strong>Code Example (OpenAI API):</strong></p>
+
+                <pre><code>response = openai.ChatCompletion.create(
+model="gpt-4",
+messages=[{
+"role": "user",
+"content": "A car travels at 60 mph for 2.5 hours. How far does it go? Explain step-by-step."
+}],
+temperature=0.3
+)
+# Output includes distance formula and calculation.</code></pre>
+
+                <p>In a finance context, you might swap "car travel" for "bond yield" calculations or "amortization schedules."</p>
+
+                <p><strong>Real-World Applications</strong></p>
+
+                <ul>
+                    <li><strong>Education</strong>: AI tutors like Socratic by Google use CoT to teach math and science.</li>
+                    <li><strong>Customer Support</strong>: Chatbots explain refund policies step-by-step to avoid confusion.</li>
+                    <li><strong>Legal Tech</strong>: Tools like Casetext break down case law analysis into digestible steps.</li>
+                    <li><strong>Fraud Detection</strong>: Anomaly detection algorithms detail each red flag — like unusual transaction frequencies — so compliance officers can investigate suspicious activity.</li>
+                </ul>
+
+                <p><strong>Challenges & Best Practices</strong></p>
+
+                <p><strong>Pitfalls</strong>:</p>
+
+                <p><strong>Verbosity</strong>: CoT can over-explain, turning "2 + 2" into five lines and frustrating busy relationship managers or analysts.</p>
+
+                <p><strong>Fabricated Steps</strong>: AI can invent logic if it lacks data — e.g., "Subtract 10 because interest rates rose" when there's no basis for that conclusion.</p>
+
+                <p><strong>Pro Tips</strong>:</p>
+
+                <ol>
+                    <li><strong>Trim the Fat</strong>: Add a constraint like <em>"Be concise but thorough"</em> to balance detail and brevity and avoid overly long justifications.</li>
+                    <li><strong>Validate with Code</strong>: For <strong>ROI</strong> or <strong>cash flow</strong> queries, ask the AI to produce a short Python snippet you can run to confirm numbers.</li>
+                    <li><strong>Iterate</strong>: Prompt engineering is iterative: refine your instructions when the AI's logic wanders into nonsense or jargon-laden tangents.</li>
+                </ol>
+
+                <p><strong>Tools & Resources</strong></p>
+
+                <ul>
+                    <li><strong>LangChain:</strong> Framework for building CoT workflows, perfect for multi-step financial tasks.</li>
+                    <li><strong>OpenAI API:</strong> Set temperature=0 for more deterministic step-by-step logic.</li>
+                    <li><strong>Wolfram Alpha:</strong> Pair CoT with computational validation for advanced math, such as compound interest or derivative pricing.</li>
+                </ul>
+
+                <p><strong>Conclusion</strong></p>
+
+                <p>Chain-of-thought doesn't just make AI <strong>smarter</strong> — it makes it <strong>accountable</strong>. By demanding <strong>transparency</strong> in every calculation, bankers and finance professionals can <strong>trust</strong> AI's reasoning and <strong>collaborate</strong> more effectively, turning a once-mysterious oracle into a <strong>reliable</strong>, <strong>auditable</strong> partner.</p>
+
+                <p><strong>Next Up</strong>:<br>
+                <strong><em>"From Words to Vectors: How AI Understands Meaning" (Article 8).</em></strong><em> Explore </em><strong><em>embeddings</em></strong><em> — the secret language of machines that powers everything from </em><strong><em>customer sentiment analysis</em></strong><em> to </em><strong><em>automated credit scoring</em></strong><em>!</em></p>
+
+                <p><strong>Call-to-Action</strong></p>
+
+                <p><strong>What's the most surprising or illogical calculation</strong> you've seen an AI make in <strong>finance</strong>? Share your stories below — let's dissect how CoT could fix them and improve <strong>our</strong> industry's trust in AI!</p>
+            </div>
+
+            <footer class="article-footer">
+                <p>By <a href="https://medium.com/@vaidyasantosh" target="_blank">Santosh Vaidya</a> on <a href="https://medium.com/p/ab57625280df" target="_blank"><time datetime="2025-02-14T17:32:19.627Z">February 14, 2025</time></a>.</p>
+                <p><a href="https://medium.com/@vaidyasantosh/why-ai-needs-to-show-its-work-the-power-of-chain-of-thought-reasoning-ab57625280df" target="_blank">Canonical link</a></p>
+                <p>Exported from <a href="https://medium.com" target="_blank">Medium</a> on November 7, 2025.</p>
+            </footer>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Santosh Vaidya. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Calculate and display reading time
+        document.addEventListener('DOMContentLoaded', function() {
+            const content = document.querySelector('.article-content').textContent;
+            const wordCount = content.trim().split(/\s+/).length;
+            const readingTime = Math.ceil(wordCount / 200);
+            
+            const readingTimeElement = document.querySelector('.article-reading-time');
+            if (readingTimeElement) {
+                readingTimeElement.textContent = readingTime + ' min read';
+            }
+        });
+    </script>
+</body>
+</html>

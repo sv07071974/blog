@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structured Outputs: Making AI Play by Your Rules</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Article-specific styles */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+        
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin: 0 0 24px 0;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-author {
+            font-weight: 600;
+            color: #292929;
+        }
+        
+        .article-date {
+            font-weight: 500;
+        }
+        
+        .article-content {
+            font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #292929;
+        }
+        
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+            color: #292929;
+        }
+        
+        .article-content h3 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+        
+        .article-content h4 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .article-content p {
+            margin-bottom: 32px;
+        }
+        
+        .article-content figure {
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .article-content figcaption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #757575;
+            font-style: italic;
+        }
+        
+        .article-content strong {
+            font-weight: 600;
+        }
+        
+        .article-content em {
+            font-style: italic;
+        }
+        
+        .article-content ol,
+        .article-content ul {
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+        
+        .article-content li {
+            margin-bottom: 12px;
+        }
+        
+        .article-content pre {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 24px 0;
+        }
+        
+        .article-content code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+        
+        .back-to-blog {
+            display: inline-block;
+            margin: 40px 0;
+            text-decoration: none;
+            color: #03a87c;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .back-to-blog:hover {
+            color: #018a67;
+        }
+        
+        .article-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e6e6e6;
+            text-align: center;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-footer a {
+            color: #03a87c;
+            text-decoration: none;
+        }
+        
+        .article-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="../images/profile.png" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="../index.html" class="nav-link active">Articles</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-container">
+            <a href="../index.html" class="back-to-blog">← Back to Articles</a>
+            
+            <article class="article-header">
+                <h1 class="article-title">Structured Outputs: Making AI Play by Your Rules</h1>
+                <div class="article-meta">
+                    <span class="article-author">Santosh Vaidya</span>
+                    <span class="article-date">February 21, 2025</span>
+                    <span class="article-reading-time" id="reading-time">7 min read</span>
+                </div>
+            </article>
+
+            <div class="article-content">
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*wLZ_t2q1sMmKsWjjxQ7PaQ.png" alt="Structured Outputs: Making AI Play by Your Rules">
+                    <figcaption><strong>Structured Outputs: Making AI Play by Your Rules</strong></figcaption>
+                </figure>
+
+                <h4>Introduction</h4>
+                <p><strong>Hook</strong>: <strong>A Neat Table or a Chaotic Rant?</strong><br>
+                You ask an AI to list today's top tech news. Instead of a neat bullet list, it returns a chaotic rant about quantum computing, memes, and robot chefs. Output formatting is the difference between <em>"Give me data"</em> and <em>"Give me data I can actually use." That's where </em><strong><em>output formatting</em></strong><em> steps in — turning raw AI answers into </em><strong><em>actionable data</em></strong><em> that we can trust</em></p>
+
+                <p><strong>Why This Matters</strong>:<br>
+                Whether you're feeding AI outputs into apps, reports, or APIs, structured formatting ensures consistency, readability, and automation-ready results — no manual cleanup required. In a fast-paced financial environment, you rely on <strong>consistent, structured reports</strong> — whether you're <strong>exporting data</strong> to an internal <strong>risk analysis dashboard</strong>, <strong>feeding an API</strong> for regulatory filings, or <strong>briefing executives</strong> on critical loan KPIs. <strong>Output formatting</strong> ensures <strong>no time is wasted</strong> wrangling data or fixing typos, and it lets you <strong>instantly plug</strong> AI-generated insights <strong>into your existing workflows</strong>.</p>
+
+                <h4>What Is Output Formatting?</h4>
+                <p><strong>Simple Definition</strong>:<br>
+                Output formatting is the process of directing how AI-generated content should be organized and presented, from JSON for APIs to Markdown tables for reports.</p>
+
+                <p><strong>Analogy</strong>:<br>
+                <em>Imagine output formatting as a chef plating a dish. The ingredients (data) matter, but the presentation (structure) determines whether it's served on a silver platter or dumped in a lunchbox. Your AI is the </em><strong><em>master chef</em></strong><em> cooking up </em><strong><em>loan metrics</em></strong><em> or </em><strong><em>customer segmentation reports</em></strong><em>. But even the best ingredients can look unappetizing without </em><strong><em>proper plating</em></strong><em>. </em><strong><em>Output formatting</em></strong><em> is that finishing touch, ensuring each piece of data sits </em><strong><em>where it belongs</em></strong><em> and </em><strong><em>looks</em></strong><em> the part.</em></p>
+
+                <h4>Key Components</h4>
+                <p>Focus on three main pillars:</p>
+
+                <p>1. <strong>Structured Responses</strong>: Enforce data formats like <strong>JSON</strong>, <strong>CSV</strong>, <strong>XML</strong>, or <strong>YAML</strong> — essential when your<strong>model</strong> needs to parse newly generated insights.</p>
+
+                <p>2. <strong>Template Design</strong>: Predefine how results should look: a <strong>Markdown table</strong> summarizing <strong>branch-wise deposit growth</strong> or an <strong>HTML snippet </strong>for a quick injection into <strong>your internal portal</strong>.</p>
+
+                <p>3. <strong>Consistent Formatting</strong>: Uniform <strong>headings</strong>, <strong>punctuation</strong>, <strong>dates</strong>, and <strong>numerical formats</strong> — so there's <strong>zero confusion</strong> about whether "8%" was typed as ".08" or "8.0%."</p>
+
+                <h4>How It Works</h4>
+                <p><em>Step 1: Define the Format<br></em>
+                Provide <strong>explicit instructions</strong> in your prompt. For instance:</p>
+
+                <pre><code>"List the top 5 investment products by total volume this quarter in valid JSON with 'productName', 'volumeUSD', 'interestRate' keys."</code></pre>
+
+                <p>AI Output</p>
+
+                <pre><code>[
+  {
+    "productName": "Premium Bond",
+    "volumeUSD": 5000000,
+    "interestRate": "3.5%"
+  },
+  {
+    "productName": "High-Yield Savings",
+    "volumeUSD": 3000000,
+    "interestRate": "2.1%"
+  }
+  // ...more products
+]</code></pre>
+
+                <p>No more guesswork — the structure is <strong>clear</strong>, <strong>machine-readable</strong>, and ready for <strong>further analysis</strong>.</p>
+
+                <p><em>Step 2: Use Delimiters<br></em>
+                Guide the AI with symbols like ``` or ` — -`. For example, you might want a <strong>Markdown table</strong>:</p>
+
+                <pre><code>"Summarize last month's loan approvals in a Markdown table with these columns: 
+'Date Approved', 'Loan Amount', 'Client ID', 'Interest Rate'.
+Format (including headers):
+\`\`\`
+| Date Approved | Loan Amount | Client ID | Interest Rate |
+|---------------|------------|----------|--------------|
+\`\`\`
+"</code></pre>
+
+                <p>The AI should return a table following your exact layout, making daily reporting a breeze.</p>
+
+                <p><em>Step 3: Validate Outputs<br></em>
+                Use <strong>code</strong> to check for <strong>formatting errors</strong> — a lifesaver if your data goes <strong>straight</strong> into a <strong>risk-scoring API</strong> or <strong>compliance system</strong>.</p>
+
+                <pre><code>import json
+
+def validate_json(response):
+    try:
+        json.loads(response)
+        return True
+    except ValueError:
+        return False
+
+ai_response = get_ai_output()  # Suppose this returns JSON
+if validate_json(ai_response):
+    print("Valid JSON! 🎉")
+else:
+    print("Invalid. Retry with stricter formatting instructions!")</code></pre>
+
+                <p>No more broken pipelines because the AI forgot a comma or used the wrong brace.</p>
+
+                <h4>Real-World Applications</h4>
+                <p><strong>APIs</strong>: Tools like Zapier use formatted JSON to connect AI outputs to apps like Slack or Google Sheets.</p>
+
+                <p><strong>Automated Loan Summary Reports: AI</strong> can generate <strong>JSON</strong> or <strong>CSV</strong> files highlighting <strong>default risks</strong> or <strong>interest rates</strong>, which your <strong>CRM</strong> or <strong>credit risk engine</strong> can <strong>immediately</strong> process.</p>
+
+                <p><strong>Regulatory Filings: </strong>Provide a <strong>strict XML</strong> schema for <strong>Basel III</strong> or <strong>SEC</strong> compliance documents. The AI adheres to the schema, ensuring no formatting missteps that cause rejections.</p>
+
+                <p><strong>Executive Dashboards:</strong> In high-level presentations, the <strong>AI</strong> can generate <strong>Markdown</strong> or <strong>HTML</strong> tables detailing <strong>branch performance</strong>, letting executives quickly grasp critical data during earnings calls.</p>
+
+                <h4>Challenges & Best Practices</h4>
+                <p><strong>Pitfalls</strong>:</p>
+
+                <p><strong>Over-Constraint</strong>: If you demand a rigid JSON format for a piece of <strong>creative text</strong>, you might lose the <strong>nuance</strong> or the actual <strong>story</strong> behind the data..</p>
+
+                <p><strong>Syntax Errors</strong>: A missing quote or bracket can break your entire <strong>processing flow</strong> — disastrous if you're pulling data into an automated <strong>portfolio allocation</strong> script.</p>
+
+                <h4><strong>Pro Tips</strong>:</h4>
+                <p>1. <strong>Iterate Prompts</strong>: Refine your instructions with <strong>"Use this template"</strong> or <strong>"Follow this sample exactly"</strong> to handle repeated errors.</p>
+
+                <p>2. <strong>Leverage Libraries</strong>: Tools like <strong>Instructor</strong> can <strong>enforce</strong> or <strong>validate</strong> structured outputs, leaving little room for the AI to go off track.</p>
+
+                <p>3. <strong>Post-Process</strong>: Use a simple <strong>regex</strong> or script to enforce consistent date formats — crucial when comparing "08/15/23" to "2023–08–15."</p>
+
+                <h4>Tools & Resources</h4>
+                <p><strong>Instructor:</strong> A Python library designed for structured outputs in LLMs — handy for generating and validating your loan data or transaction logs.</p>
+
+                <p><strong>Pydantic:</strong> Data validation in Python — ensuring that "interest Rate" is always a float, not an accidental string.</p>
+
+                <p><strong>LangChain:</strong> Offers prebuilt prompts for CSV, JSON, and more; ideal for bridging generative AI with existing banking data pipelines.</p>
+
+                <h4>Conclusion</h4>
+                <p>Output formatting turns raw AI creativity into structured, actionable data.. By setting clear rules, you ensure the AI isn't just<strong> </strong>smart<strong> — it's </strong>useful<strong> for every part of your business operations, from </strong>compliance<strong> to </strong>customer service<strong>.</strong></p>
+
+                <p><strong>Next Up</strong>:<br>
+                <em>"How to Know If Your AI Model Is Actually Good"</em> (Article 12). Master model evaluation metrics to separate hype from reality!</p>
+
+                <h4>Call-to-Action</h4>
+                <p><em>What's the most bizarrely formatted AI output you've encountered? Share your horror stories (and fixes!) below — let's commiserate.</em></p>
+            </div>
+
+            <div class="article-footer">
+                <p>Published by <a href="#">Santosh Vaidya</a> on February 21, 2025</p>
+                <p><a href="https://medium.com/@vaidyasantosh/structured-outputs-making-ai-play-by-your-rules-c47eab4f477b">Originally published on Medium</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

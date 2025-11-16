@@ -1,0 +1,11 @@
+version: '3'
+
+services:
+  blog:
+    build: .
+    container_name: blog
+    ports:
+      - "5501:5501"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

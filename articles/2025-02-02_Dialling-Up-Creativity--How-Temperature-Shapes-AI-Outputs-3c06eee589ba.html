@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dialling Up Creativity: How Temperature Shapes AI Outputs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Article-specific layout */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin: 0 0 24px 0;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #757575;
+        }
+
+        .article-author {
+            font-weight: 600;
+            color: #292929;
+        }
+
+        .article-date {
+            font-weight: 500;
+        }
+
+        .article-content {
+            font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #292929;
+        }
+
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+            color: #292929;
+        }
+
+        .article-content h3 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .article-content h4 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .article-content p {
+            margin-bottom: 32px;
+        }
+
+        .article-content figure {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .article-content figcaption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #757575;
+            font-style: italic;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+        }
+
+        /* Article-specific styles for code blocks */
+        .article-content pre {
+            background-color: #f6f8fa;
+            border-radius: 6px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            font-size: 14px;
+            line-height: 1.45;
+            color: #24292e;
+            margin: 24px 0;
+        }
+        
+        .article-content blockquote {
+            border-left: 4px solid #03a87c;
+            padding: 16px 24px;
+            margin: 24px 0;
+            background-color: #f9f9f9;
+            font-style: italic;
+            color: #555;
+        }
+        
+        .temp-table {
+            margin: 32px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .temp-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .temp-table th {
+            background-color: #03a87c;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .temp-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e6e6e6;
+            font-size: 16px;
+        }
+        
+        .temp-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .temp-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .back-to-blog {
+            display: inline-block;
+            margin: 40px 0;
+            text-decoration: none;
+            color: #03a87c;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .back-to-blog:hover {
+            color: #018a67;
+        }
+
+        .article-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e6e6e6;
+            text-align: center;
+            font-size: 14px;
+            color: #757575;
+        }
+
+        .article-footer a {
+            color: #03a87c;
+            text-decoration: none;
+        }
+
+        .article-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="../images/profile.png" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="../index.html" class="nav-link active">Articles</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-container">
+            <a href="../index.html" class="back-to-blog">← Back to Articles</a>
+            
+            <article class="article-header">
+                <h1 class="article-title">Dialling Up Creativity: How Temperature Shapes AI Outputs</h1>
+                <div class="article-meta">
+                    <span class="article-author">Santosh Vaidya</span>
+                    <span class="article-date">February 2, 2025</span>
+                    <span class="article-reading-time" id="reading-time">7 min read</span>
+                </div>
+            </article>
+
+            <div class="article-content">
+                <p><strong>Third Article — Temperature Control</strong></p>
+
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*2Jh81EtBKwzGBVmkdI9S1Q.png" alt="How Temperature Shapes AI Outputs">
+                    <figcaption><strong>How Temperature Shapes AI Outputs</strong></figcaption>
+                </figure>
+
+                <h4><strong>Introduction</strong></h4>
+
+                <p><strong>Hook</strong>:<br>
+                <em>You ask an AI to write a poem about the ocean. <br>
+                At temperature=0.2, you get "The waves crash softly on the shore, a rhythm calm forevermore." <br>
+                At temperature=1.0, it writes about "a neon squid composing symphonies for lost submarines." <br>
+                One parameter, two wildly different results — welcome to the magic of temperature control.</em></p>
+
+                <p><strong>Why This Matters</strong>:<br>
+                Temperature is the "mood dial" for generative AI. Whether you want predictable consistency or wild creativity, mastering this parameter lets you shape outputs to fit your goals — from coding assistants to brainstorming partners.</p>
+
+                <h4><strong>What Is Temperature Control?</strong></h4>
+
+                <p><strong>Simple Definition</strong>:<br>
+                Temperature is a parameter (typically 0 to 1) that controls how <strong>randomness</strong> <strong>or</strong> <strong>predictable</strong> AI-generated text is. <br>
+                <strong>Low temperature (0.0–0.3) → Logical, structured, repetitive.</strong><br>
+                <strong>High temperature (0.7–1.0) → Imaginative, risky, surprising.</strong></p>
+
+                <p><strong>Analogy</strong>: Imagine temperature as a chef's spice rack:</p>
+
+                <ul>
+                    <li><strong>0.2</strong>: A cautious sprinkle of salt (safe but bland/predictable).</li>
+                    <li><strong>0.7</strong>: Bold cayenne pepper (flavourful but a little risky).</li>
+                    <li><strong>1.0</strong>: A mystery spice from Mars (unpredictable, sometimes genius).</li>
+                </ul>
+
+                <h4><strong>Key Components of Temperature Control</strong></h4>
+
+                <ol>
+                    <li><strong>Creativity Settings</strong>: Balancing novelty vs. reliability.</li>
+                    <li><strong>Randomness Control</strong>: Adjusting how much the AI "explores" vs. "exploits" known patterns.</li>
+                    <li><strong>Output Variation</strong>: Generating diverse responses to the same prompt.</li>
+                </ol>
+
+                <h4><strong>How It Works</strong></h4>
+
+                <p><strong><em>Step 1: Set the Temperature</em></strong></p>
+
+                <p>Example using the OpenAI API:</p>
+
+                <pre><code>import openai
+
+# Low creativity (structured and predictable)
+response = openai.ChatCompletion.create(
+  model="gpt-4",
+  messages=[{"role": "user", "content": "Write a tagline for a coffee shop."}],
+  temperature=0.3  
+)
+# Output: "Brewed to perfection, every sip a tradition."</code></pre>
+
+                <pre><code># High creativity (imaginative and unpredictable)
+response = openai.ChatCompletion.create(
+  model="gpt-4",
+  messages=[{"role": "user", "content": "Write a tagline for a coffee shop."}],
+  temperature=0.8  
+)
+# Output: "Where beans dream in espresso streams."</code></pre>
+
+                <p><strong><em>Step 2: Match Temperature to Use Cases</em></strong></p>
+
+                <div class="temp-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Temperature Range</th>
+                                <th>Best For</th>
+                                <th>Example Use Cases</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>0.0 - 0.3</strong></td>
+                                <td>Precision & Consistency</td>
+                                <td>Customer support, factual summaries, coding</td>
+                            </tr>
+                            <tr>
+                                <td><strong>0.4 - 0.6</strong></td>
+                                <td>Balanced Output</td>
+                                <td>Research, analysis, educational content</td>
+                            </tr>
+                            <tr>
+                                <td><strong>0.7 - 1.0</strong></td>
+                                <td>Creativity & Innovation</td>
+                                <td>Creative writing, brainstorming, poetry</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong><em>Step 3: Combine with Top_p</em></strong></p>
+
+                <p>For precision, pair temperature with top_p (diversity control):</p>
+
+                <blockquote>
+                    temperature=0.8 + top_p=0.9 = Creative but coherent.<br>
+                    temperature=0.8 + top_p=0.3 = Chaotic randomness.
+                </blockquote>
+
+                <p><strong>Real-World Applications</strong></p>
+
+                <ul>
+                    <li><strong>Customer Support Chatbots</strong>: Low temperature (0.2) ensures AI provides <strong>on-brand</strong>, consistent responses.</li>
+                    <li><strong>Creative Writing Tools</strong>: High temperature (0.9) generates <strong>unconventional ideas</strong> for plot twists, fiction, or poetry.</li>
+                    <li><strong>Research Assistants</strong>: Mid-range temperature (0.5) balances <strong>novelty and reliability</strong> in ideation and brainstorming.</li>
+                </ul>
+
+                <h4>Challenges & Best Practices</h4>
+
+                <h4>Pitfalls to Avoid</h4>
+
+                <p>⚠️ <strong>Overcooking (Too High Temperature)</strong> → The AI can <strong>hallucinate</strong> nonsense.<br>
+                <em>Example: "The quantum coffee bean transcends spacetime."</em></p>
+
+                <p>⚠️ <strong>Undercooking (Too Low Temperature)</strong> → Outputs become <strong>bland and robotic</strong>.<br>
+                <em>Example: "Coffee is a hot drink made from roasted beans."</em></p>
+
+                <h4>Pro Tips</h4>
+
+                <p>✅ <strong>Start at 0.7</strong> → This offers a creative baseline. Dial down for <strong>structure</strong>, dial up for <strong>innovation</strong>.<br>
+                ✅ <strong>A/B Test Responses</strong> → Generate multiple outputs at different temperatures and compare.<br>
+                ✅ <strong>Layer with Prompts</strong> → Combine <strong>temperature=0.6</strong> with a directive like <em>"Be creative but factual."</em></p>
+
+                <h4><strong>Tools & Resources</strong></h4>
+
+                <p>🔧 <strong>OpenAI Playground</strong>: Adjust temperature via a simple slider.<br>
+                🔧 <strong>Hugging Face Spaces</strong>: Experiment with open-source AI models.<br>
+                🔧 <strong>AI21 Studio</strong>: Temperature controls for specialized tasks (e.g., legal drafting).</p>
+
+                <p><strong>Conclusion: Turning AI into a Collaborative Partner</strong></p>
+
+                <p>Temperature isn't just a knob — it's a bridge between <strong>logic and imagination</strong>. By tuning it thoughtfully, you turn AI into a <strong>versatile tool</strong> that adapts to your needs, from <strong>precise automation</strong> to <strong>bold ideation</strong>.</p>
+
+                <p><strong>Next Up</strong>:</p>
+
+                <p><em>"</em><strong><em>Transformers</em></strong><em>: The Brains Behind Modern AI"</em> (Article 4). Discover the architecture powering ChatGPT, BERT, and beyond!</p>
+
+                <p><strong>Call-to-Action</strong></p>
+
+                <p><em>What's your go-to temperature setting? Share your favourite examples of "high-heat" AI creativity below!</em></p>
+            </div>
+
+            <footer class="article-footer">
+                <p>By <a href="https://medium.com/@vaidyasantosh" target="_blank">Santosh Vaidya</a> on <a href="https://medium.com/p/3c06eee589ba" target="_blank"><time datetime="2025-02-02T05:02:04.616Z">February 2, 2025</time></a>.</p>
+                <p><a href="https://medium.com/@vaidyasantosh/dialling-up-creativity-how-temperature-shapes-ai-outputs-3c06eee589ba" target="_blank">Canonical link</a></p>
+                <p>Exported from <a href="https://medium.com" target="_blank">Medium</a> on November 7, 2025.</p>
+            </footer>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Santosh Vaidya. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Calculate and display reading time
+        document.addEventListener('DOMContentLoaded', function() {
+            const content = document.querySelector('.article-content').textContent;
+            const wordCount = content.trim().split(/\s+/).length;
+            const readingTime = Math.ceil(wordCount / 200);
+            
+            const readingTimeElement = document.querySelector('.article-reading-time');
+            if (readingTimeElement) {
+                readingTimeElement.textContent = readingTime + ' min read';
+            }
+        });
+    </script>
+</body>
+</html>

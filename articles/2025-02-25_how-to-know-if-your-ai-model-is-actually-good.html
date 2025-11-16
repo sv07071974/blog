@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Know If Your AI Model Is Actually Good</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Article-specific styles */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+        
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin: 0 0 24px 0;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-author {
+            font-weight: 600;
+            color: #292929;
+        }
+        
+        .article-date {
+            font-weight: 500;
+        }
+        
+        .article-content {
+            font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #292929;
+        }
+        
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+            color: #292929;
+        }
+        
+        .article-content h3 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+        
+        .article-content h4 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .article-content p {
+            margin-bottom: 32px;
+        }
+        
+        .article-content figure {
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .article-content figcaption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #757575;
+            font-style: italic;
+        }
+        
+        .article-content strong {
+            font-weight: 600;
+        }
+        
+        .article-content em {
+            font-style: italic;
+        }
+        
+        .article-content ol,
+        .article-content ul {
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+        
+        .article-content li {
+            margin-bottom: 12px;
+        }
+        
+        .article-content pre {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 24px 0;
+        }
+        
+        .article-content code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+        
+        .back-to-blog {
+            display: inline-block;
+            margin: 40px 0;
+            text-decoration: none;
+            color: #03a87c;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .back-to-blog:hover {
+            color: #018a67;
+        }
+        
+        .article-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e6e6e6;
+            text-align: center;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .article-footer a {
+            color: #03a87c;
+            text-decoration: none;
+        }
+        
+        .article-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="../images/profile.png" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="../index.html" class="nav-link active">Articles</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-container">
+            <a href="../index.html" class="back-to-blog">← Back to Articles</a>
+            
+            <article class="article-header">
+                <h1 class="article-title">How to Know If Your AI Model Is Actually Good</h1>
+                <div class="article-meta">
+                    <span class="article-author">Santosh Vaidya</span>
+                    <span class="article-date">February 25, 2025</span>
+                    <span class="article-reading-time" id="reading-time">10 min read</span>
+                </div>
+            </article>
+
+            <div class="article-content">
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*HoRhmbN4wgURutZwirkZkw.png" alt="How to Know If Your AI Model Is Actually Good">
+                    <figcaption><strong>How to Know If Your AI Model Is Actually Good</strong></figcaption>
+                </figure>
+
+                <h4>Introduction</h4>
+                <p><strong>Hook</strong>:<br>
+                <em>You train an AI to detect lung cancer in X-rays. It aces the tests — 99% accuracy! But when deployed, it starts flagging shadows as tumors. Turns out, your test data only included pristine hospital scans, not real-world blurry images. Likewise In banking and finance you train an AI model to </em><strong><em>detect fraudulent transactions</em></strong><em>. During testing, it boasts </em><strong><em>98% accuracy</em></strong><em> — amazing, right? Then you put it into production. Suddenly, it starts flagging </em><strong><em>legitimate large transfers</em></strong><em> as fraud while letting </em><strong><em>subtler, truly fraudulent</em></strong><em> activities slip by. The culprit? Your </em><strong><em>test data</em></strong><em> didn't reflect the </em><strong><em>real-world</em></strong><em> complexities of private banking or cross-border transactions. </em><strong><em>Model evaluation</em></strong><em> isn't about fancy metrics alone — it's about </em><strong><em>trust</em></strong><em> and </em><strong><em>robustness</em></strong><em> in the </em><strong><em>real world</em></strong></p>
+
+                <p><strong>Why This Matters</strong>:<br>
+                Without rigorous evaluation, AI models become "clever Hans" horses — seemingly smart but actually exploiting biases. Proper evaluation separates robust tools from brittle parlor tricks. In <strong>finance</strong>, a model that fails can cost <strong>millions</strong> in <strong>missed fraud</strong>, <strong>compliance fines</strong>, or <strong>customer dissatisfaction</strong>. By rigorously testing models, you distinguish truly <strong>robust</strong> AI from <strong>smoke-and-mirrors</strong> performance.</p>
+
+                <h4>What Is Model Evaluation?</h4>
+                <p><strong>Simple Definition</strong>:<br>
+                Model evaluation is how you <strong>measure</strong> and <strong>validate</strong> an AI system's performance, using a mix of <strong>quantitative metrics</strong>, <strong>qualitative feedback</strong>, and <strong>real-world testing</strong> to ensure it <strong>truly</strong> meets its intended <strong>objectives</strong>.</p>
+
+                <p><strong>Analogy</strong>:<br>
+                <em>Think of model evaluation like a </em><strong><em>holistic report card</em></strong><em>. Accuracy might be your </em><strong><em>GPA</em></strong><em>, precision/recall are the </em><strong><em>subject grades</em></strong><em> (e.g., "Fraud Detection 101"), and real-world testing is the </em><strong><em>capstone project</em></strong><em> — the ultimate proof that your AI can apply what it's "learned" in the </em><strong><em>complex </em></strong><em>environment..</em></p>
+
+                <h4>Key Components</h4>
+                <p>Focus on three pillars:</p>
+
+                <p><strong>Performance Metrics:<br></strong>
+                For classification (e.g., "fraud" vs. "legitimate"): Precision, Recall, ROC-AUC.<br>
+                For NLP tasks (e.g., summarizing compliance documents): BLEU, ROUGE, or human ratings.</p>
+
+                <p><strong>Quality Assessment:<br>
+                Human evaluation</strong>: Experts in compliance or risk weigh in on the AI's decisions.<br>
+                <strong>Error analysis</strong>: Identifying patterns behind <strong>false positives</strong> or <strong>false negatives</strong>.<br>
+                <strong>Fairness audits</strong>: Ensuring your AI doesn't inadvertently <strong>discriminate</strong> against certain demographics or geographies (e.g., a loan approval model that unfairly penalizes certain regions).</p>
+
+                <p><strong>Benchmarking:<br></strong>
+                Compare your AI against <strong>industry-leading</strong> models — like evaluating your chatbot's <strong>conversation quality</strong> vs. GPT-4 or Claude.<br>
+                In <strong>fraud detection</strong>, you might benchmark your recall rate against existing "best in class" solutions.</p>
+
+                <h4>How It Works</h4>
+                <p><em>Step 1: Choose Metrics<br></em>
+                Align metrics with <strong>your goals</strong>:<br>
+                <strong>Classification Tasks <br>
+                Precision</strong>: Of the transactions flagged as "fraud," how many are truly fraudulent?<br>
+                <strong>Recall</strong>: Of all fraudulent transactions, how many did the model catch?<br>
+                <strong>ROC-AUC</strong>: Balancing these in a single curve.</p>
+
+                <p><strong>Generative Tasks<br>
+                BLEU/ROUGE</strong>: If your model <strong>summarizes</strong> compliance documents or answers customers' questions.<br>
+                <strong>Human Ratings</strong>: For critical tasks like drafting <strong>legal</strong> or <strong>marketing</strong> content, subject matter experts can score accuracy and clarity.</p>
+
+                <p><strong>Ethics & Fairness<br>
+                Bias Scores</strong>: Evaluate if certain <strong>demographics</strong> or <strong>regions</strong> are penalized in <strong>loan approvals</strong> or <strong>credit limits</strong>.<br>
+                <strong>Disparate Impact Ratio</strong>: Check for unintentional <strong>discrimination</strong> in automated decisions.</p>
+
+                <p><strong>Calculate F1 score for a classification model</strong></p>
+
+                <pre><code>from sklearn.metrics import f1_score
+
+y_true = [1, 0, 1, 1, 0]  # Actual fraud (1) or not (0)
+y_pred = [1, 0, 0, 1, 1]  # Model's predictions
+print(f1_score(y_true, y_pred))  
+# e.g. 0.666from sklearn.metrics import f1_score</code></pre>
+
+                <p><em>Step 2: Split Data</em></p>
+
+                <p><strong>Train/Test Split</strong>:<br>
+                Typically 80/20 for smaller datasets — but ensure you include <strong>representative</strong> samples (e.g., transactions from multiple branches).</p>
+
+                <p><strong>Cross-Validation</strong>:<br>
+                <strong>5-fold</strong> or <strong>10-fold</strong> splits for <strong>reliability</strong> — reducing the risk of overfitting to one subset.</p>
+
+                <p><strong>Tip:<br></strong> 
+                In <strong>finance</strong>, data often has an <strong>imbalanced distribution</strong> (like <strong>1% fraud</strong> vs. <strong>99% legitimate </strong>transactions). Use <strong>stratified</strong> splits to preserve the ratio.</p>
+
+                <h4>Step 3: Benchmark</h4>
+                <p>Compare your model to <strong>baseline approaches</strong>:</p>
+
+                <pre><code>Your Model Precision: 0.85 | Recall: 0.70
+Baseline (old model) Precision: 0.83 | Recall: 0.60
+State-of-the-art: ??? </code></pre>
+
+                <h4>For NLP tasks — like automatically summarizing earnings reports:</h4>
+                <pre><code>Your Model ROUGE Score: 0.61
+GPT-4 ROUGE Score: 0.72</code></pre>
+
+                <h4>Step 4: Real-World Testing</h4>
+                <p>Deploy a <strong>shadow model</strong> — the AI runs <strong>in parallel</strong> without influencing actual decisions, so you can compare its predictions against the <strong>real outcomes</strong> in the field. This step reveals if your model can handle <strong>messy, real-world data</strong>, like <strong>noisy credit card transactions</strong> or <strong>unstructured client communications</strong>.</p>
+
+                <h4>Real-World Applications</h4>
+                <p>1. <strong>Healthcare<br>
+                Hospitals</strong> sometimes use AI to detect <strong>diabetic retinopathy</strong> — but finance parallels might include detecting anomalies in <strong>insurance claims</strong>.</p>
+
+                <p>2. <strong>Finance<br>
+                Fraud Detection</strong>: Evaluate performance with an <strong>imbalanced</strong> dataset (1% fraud vs. 99% normal).<br>
+                <strong>Credit Scoring</strong>: Test if the model remains accurate and <strong>fair</strong> across different <strong>income brackets</strong> or <strong>regions</strong>.<br>
+                <strong>Compliance Chatbots</strong>: Ensure they interpret regulatory queries correctly and don't provide <strong>outdated</strong> or <strong>incorrect</strong> guidance.</p>
+
+                <p>3. <strong>Customer Service<br></strong>
+                Major <strong>banks</strong> use chatbots to handle routine inquiries. They rely on metrics like <strong>human satisfaction scores</strong>and <strong>accuracy</strong> of recommended solutions.</p>
+
+                <h4>Challenges & Best Practices</h4>
+                <p><strong>Pitfalls</strong></p>
+
+                <p>Metric Myopia:<br>
+                Focusing on a single metric, like accuracy, while ignoring biases (e.g., an AI that wrongly denies loans to certain groups).</p>
+
+                <p>Data Leakage:<br>
+                Accidentally training on future or test data — leading to inflated performance numbers.</p>
+
+                <p>Overfitting:<br>
+                The model gets a perfect score in the lab but flops with new customers or evolving market conditions.</p>
+
+                <p><strong>Pro Tips</strong></p>
+
+                <p>1. Track Multiple Metrics<br>
+                Use accuracy, fairness, and latency to get a 360° view of performance.</p>
+
+                <p>2. Slice Analysis<br>
+                Evaluate the AI's performance across customer segments (e.g., by region, account type) to uncover hidden weaknesses.</p>
+
+                <p>3. Continuous Monitoring<br>
+                Tools like Arize AI or MLflow help detect model drift — vital in finance, where market behaviors can shift rapidly.</p>
+
+                <p><strong>Tools & Resources</strong></p>
+
+                <p><strong>scikit-learn:</strong> Comprehensive metrics for classification and regression.</p>
+
+                <p>· <strong>Hugging Face Evaluate:</strong> 100+ NLP benchmarks for tasks like summarizing annual reports.</p>
+
+                <p>· <strong>Fairlearn:</strong> Library to spot and reduce bias in AI decisions (e.g., loan approvals, fraud detection).</p>
+
+                <p>· <strong>Weights & Biases:</strong> Version control and performance tracking for experiments — great for collaborative fintech teams.</p>
+
+                <h4><strong>Conclusion</strong></h4>
+                <p>Model evaluation is not a one-and-done exam — it's an ongoing audit of your AI's validity in a world that changes by the day. By combining metrics, fairness checks, and real-world validation, you ensure your AI isn't just clever, but credible — a vital quality in the high-stakes environment of modern banking.</p>
+
+                <h4><strong>Series Wrap-Up</strong></h4>
+                <p><strong>Congratulations</strong> on reading through these 12 curated articles on <strong>Demystifying Generative AI</strong>! Over the past weeks, we've journeyed across the entire <strong>AI lifecycle</strong>, from <strong>prompt engineering</strong> to <strong>model evaluation</strong>. Whether you're building <strong>chatbots</strong>, <strong>automating complex workflows</strong>, or <strong>researching AGI</strong>, the insights here serve as a <strong>trusty compass</strong> for your endeavors. Now go out there and <strong>create something extraordinary</strong>. 🚀</p>
+
+                <p>This officially concludes our exploration, and I hope you found it <strong>valuable</strong>. If you did, please tap that <strong>clap button</strong> — it'll inspire me to keep writing. I must admit, crafting these pieces wouldn't have been the same without the <strong>power of LLMs</strong>. As <strong>agentic AI</strong> continues to evolve, the future looks more exciting than ever. Let's <strong>embrace</strong> the possibilities and <strong>shape</strong>what's next, <strong>together</strong>!</p>
+
+                <h3>Call-to-Action</h3>
+                <p><em>What's the hardest part of evaluating your AI models? Share your challenges below — let's crowdsource solutions!</em></p>
+            </div>
+
+            <div class="article-footer">
+                <p>Published by <a href="#">Santosh Vaidya</a> on February 25, 2025</p>
+                <p><a href="https://medium.com/@vaidyasantosh/how-to-know-if-your-ai-model-is-actually-good-cc708d6f27fd">Originally published on Medium</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

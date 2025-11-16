@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comments Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #292929;
+            margin-bottom: 24px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            color: #757575;
+            margin-bottom: 8px;
+        }
+        
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 600;
+            color: #03a87c;
+        }
+        
+        .filters {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .filters button {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .filters button.active {
+            background: #03a87c;
+            color: white;
+            border-color: #03a87c;
+        }
+        
+        .comments-list {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .comment-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+        
+        .comment-info {
+            flex: 1;
+        }
+        
+        .comment-name {
+            font-weight: 600;
+            color: #292929;
+            margin-bottom: 4px;
+        }
+        
+        .comment-meta {
+            font-size: 13px;
+            color: #757575;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .rating {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .star {
+            color: #ffc107;
+            font-size: 14px;
+        }
+        
+        .star.empty {
+            color: #ddd;
+        }
+        
+        .comment-text {
+            color: #292929;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .btn-approve {
+            background: #03a87c;
+            color: white;
+        }
+        
+        .btn-approve:hover {
+            background: #028a68;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            background: #c82333;
+        }
+        
+        .btn-edit {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            background: #5a6268;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .empty-state h2 {
+            color: #757575;
+            margin-bottom: 8px;
+        }
+        
+        .empty-state p {
+            color: #999;
+        }
+        
+        .refresh-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #03a87c;
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(3, 168, 124, 0.3);
+            transition: all 0.2s;
+        }
+        
+        .refresh-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Comments Admin</h1>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Comments</h3>
+                <div class="value" id="total-count">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Approved</h3>
+                <div class="value" id="approved-count">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <div class="value" id="pending-count">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Average Rating</h3>
+                <div class="value" id="avg-rating">0</div>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Comments</button>
+            <button class="filter-btn" data-filter="approved">Approved</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+        </div>
+        
+        <div class="comments-list" id="comments-container"></div>
+    </div>
+    
+    <button class="refresh-btn" onclick="loadComments()" title="Refresh">⟳</button>
+    
+    <script>
+        let allComments = [];
+        let currentFilter = 'all';
+        
+        async function loadComments() {
+            try {
+                const response = await fetch('/api/comments');
+                allComments = await response.json();
+                updateStats();
+                renderComments();
+            } catch (error) {
+                console.error('Failed to load comments:', error);
+            }
+        }
+        
+        function updateStats() {
+            const approved = allComments.filter(c => c.approved === true).length;
+            const pending = allComments.filter(c => c.approved === false).length;
+            const legacy = allComments.filter(c => c.approved === undefined).length;
+            const avgRating = allComments.length > 0
+                ? (allComments.reduce((sum, c) => sum + (c.rating || 0), 0) / allComments.length).toFixed(1)
+                : 0;
+            
+            document.getElementById('total-count').textContent = allComments.length;
+            document.getElementById('approved-count').textContent = approved + legacy;
+            document.getElementById('pending-count').textContent = pending;
+            document.getElementById('avg-rating').textContent = avgRating;
+        }
+        
+        function renderComments() {
+            const container = document.getElementById('comments-container');
+            
+            let filtered = allComments;
+            if (currentFilter === 'approved') {
+                filtered = allComments.filter(c => c.approved === true || c.approved === undefined);
+            } else if (currentFilter === 'pending') {
+                filtered = allComments.filter(c => c.approved === false);
+            }
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h2>No comments yet</h2>
+                        <p>Comments will appear here once users submit feedback</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filtered
+                .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+                .map(comment => createCommentCard(comment))
+                .join('');
+        }
+        
+        function createCommentCard(comment) {
+            const date = comment.timestamp 
+                ? new Date(comment.timestamp * 1000).toLocaleString()
+                : 'Unknown date';
+            
+            const stars = Array.from({ length: 5 }, (_, i) => 
+                `<span class="star ${i < (comment.rating || 0) ? '' : 'empty'}">★</span>`
+            ).join('');
+            
+            const status = comment.approved === true
+                ? '<span class="status-badge status-approved">Approved</span>'
+                : comment.approved === false
+                ? '<span class="status-badge status-pending">Pending</span>'
+                : '<span class="status-badge status-approved">Legacy</span>';
+            
+            const approveBtn = comment.approved !== true
+                ? `<button class="btn btn-approve" onclick="approveComment(${comment.id})">Approve</button>`
+                : '';
+            
+            return `
+                <div class="comment-card">
+                    <div class="comment-header">
+                        <div class="comment-info">
+                            <div class="comment-name">${escapeHtml(comment.name || 'Anonymous')}</div>
+                            <div class="comment-meta">
+                                <div class="rating">${stars}</div>
+                                <span>${date}</span>
+                                ${status}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comment-text">${escapeHtml(comment.comment || '')}</div>
+                    <div class="comment-actions">
+                        ${approveBtn}
+                        <button class="btn btn-delete" onclick="deleteComment(${comment.id})">Delete</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        async function approveComment(id) {
+            const comment = allComments.find(c => c.id === id);
+            if (comment) {
+                comment.approved = true;
+                await saveComments();
+                renderComments();
+                updateStats();
+            }
+        }
+        
+        async function deleteComment(id) {
+            if (!confirm('Are you sure you want to delete this comment?')) return;
+            
+            allComments = allComments.filter(c => c.id !== id);
+            await saveComments();
+            renderComments();
+            updateStats();
+        }
+        
+        async function saveComments() {
+            try {
+                const response = await fetch('/api/comments/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(allComments)
+                });
+                if (!response.ok) {
+                    alert('Failed to save changes');
+                }
+            } catch (error) {
+                console.error('Failed to save comments:', error);
+                alert('Failed to save changes');
+            }
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderComments();
+            });
+        });
+        
+        // Load comments on page load
+        loadComments();
+        
+        // Auto-refresh every 30 seconds
+        setInterval(loadComments, 30000);
+    </script>
+</body>
+</html>

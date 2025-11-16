@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Article with Feedback System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/feedback.css">
+    <style>
+        /* Article-specific styles */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+        
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin-bottom: 16px;
+        }
+        
+        .article-meta {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 14px;
+            color: #757575;
+            margin-bottom: 24px;
+        }
+        
+        .article-content {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #292929;
+        }
+        
+        .article-content h2 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin: 40px 0 20px;
+            color: #292929;
+        }
+        
+        .article-content p {
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="https://via.placeholder.com/52x52/1a73e8/ffffff?text=SV" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="index.html">Articles</a>
+                    <a href="about.html">About</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <article>
+            <header class="article-header">
+                <h1 class="article-title">The Future of AI in Everyday Life</h1>
+                <div class="article-meta">
+                    <span>By Santosh Vaidya</span>
+                    <span>•</span>
+                    <span>November 9, 2024</span>
+                    <span>•</span>
+                    <span>8 min read</span>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>Artificial Intelligence is no longer a futuristic concept—it's here, transforming our daily lives in ways we often don't even realize. From the moment we wake up to smart alarms that learn our sleep patterns, to recommendation systems that suggest what to watch, read, or buy, AI has become an invisible but integral part of our existence.</p>
+
+                <h2>The Invisible Revolution</h2>
+                <p>What makes the AI revolution unique is its subtlety. Unlike previous technological revolutions that announced themselves with fanfare and visible infrastructure, AI works quietly behind the scenes. When you ask your phone for directions, AI algorithms calculate the fastest route in real-time. When you receive a fraud alert from your bank, AI systems have analyzed millions of transactions to flag suspicious activity.</p>
+
+                <p>This invisible nature of AI is both its greatest strength and potential weakness. While it seamlessly integrates into our lives, many people remain unaware of how much they depend on these systems, leading to questions about privacy, autonomy, and the future of human agency.</p>
+
+                <h2>Transforming Industries</h2>
+                <p>The impact of AI extends far beyond personal convenience. Healthcare providers use AI to diagnose diseases earlier and more accurately than ever before. Farmers employ AI-powered systems to optimize crop yields and reduce waste. Educators leverage AI to provide personalized learning experiences that adapt to each student's pace and style.</p>
+
+                <p>In business, AI is reshaping everything from customer service to supply chain management. Chatbots handle routine inquiries, freeing human employees to tackle more complex problems. Predictive analytics help companies anticipate market trends and customer needs before they arise.</p>
+
+                <h2>The Human Element</h2>
+                <p>Despite these advances, the human element remains irreplaceable. AI excels at processing vast amounts of data and identifying patterns, but it lacks the creativity, empathy, and ethical reasoning that define human intelligence. The future lies not in replacing humans but in augmenting human capabilities.</p>
+
+                <p>As we move forward, the key is to develop AI systems that enhance rather than diminish human potential. This requires thoughtful design, ethical considerations, and a commitment to using technology for the greater good.</p>
+
+                <p>The future of AI in everyday life is not predetermined. It's a future we will create together, through the choices we make today about how to develop, deploy, and govern these powerful technologies.</p>
+            </div>
+        </article>
+
+        <!-- Feedback System Container -->
+        <div id="feedback-container"></div>
+    </main>
+
+    <footer style="text-align: center; padding: 40px 20px; color: #757575; border-top: 1px solid #e6e6e6; margin-top: 80px;">
+        <p>© 2024 Santosh Vaidya. All rights reserved.</p>
+    </footer>
+
+    <!-- Feedback System JavaScript -->
+    <script src="js/feedback.js"></script>
+    <script>
+        // Initialize feedback system for this article
+        document.addEventListener('DOMContentLoaded', function() {
+            window.blogFeedback = new BlogFeedback({
+                articleId: 'future-of-ai-article',
+                articleTitle: 'The Future of AI in Everyday Life',
+                showEmail: true,
+                requireEmail: false
+            });
+        });
+    </script>
+</body>
+</html>

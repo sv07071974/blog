@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Feedback Form</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/feedback.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Test Feedback Form</h1>
+        <section id="feedback-container" class="feedback-section"></section>
+    </div>
+    
+    <script src="js/feedback.js"></script>
+    <script>
+        // Initialize feedback system
+        window.blogFeedback = new BlogFeedback({
+            articleId: 'test-article',
+            articleTitle: 'Test Article'
+        });
+    </script>
+</body>
+</html>

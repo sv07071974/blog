@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Words to Vectors: How AI Understands Meaning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Article-specific layout */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin: 0 0 24px 0;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #757575;
+        }
+
+        .article-author {
+            font-weight: 600;
+            color: #292929;
+        }
+
+        .article-date {
+            font-weight: 500;
+        }
+
+        .article-content {
+            font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #292929;
+        }
+
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+            color: #292929;
+        }
+
+        .article-content h3 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .article-content h4 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .article-content p {
+            margin-bottom: 32px;
+        }
+
+        .article-content figure {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .article-content figcaption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #757575;
+            font-style: italic;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+        }
+
+        .article-content pre {
+            background-color: #f6f8fa;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 24px 0;
+        }
+
+        .article-content code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+
+        .back-to-blog {
+            display: inline-block;
+            margin: 40px 0;
+            text-decoration: none;
+            color: #03a87c;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .back-to-blog:hover {
+            color: #018a67;
+        }
+
+        .article-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e6e6e6;
+            text-align: center;
+            font-size: 14px;
+            color: #757575;
+        }
+
+        .article-footer a {
+            color: #03a87c;
+            text-decoration: none;
+        }
+
+        .article-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="../images/profile.png" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="../index.html" class="nav-link active">Articles</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-container">
+            <a href="../index.html" class="back-to-blog">← Back to Articles</a>
+            
+            <article class="article-header">
+                <h1 class="article-title">From Words to Vectors: How AI Understands Meaning</h1>
+                <div class="article-meta">
+                    <span class="article-author">Santosh Vaidya</span>
+                    <span class="article-date">February 15, 2025</span>
+                    <span class="article-reading-time" id="reading-time">9 min read</span>
+                </div>
+            </article>
+
+            <div class="article-content">
+                <p><strong>Eighth Article — Embeddings</strong></p>
+
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*mjbU3wnQxCXGuOAmPhqhpQ.png" alt="From Words to Vectors: How AI Understands Meaning">
+                    <figcaption><strong>From Words to Vectors: How AI Understands Meaning</strong></figcaption>
+                </figure>
+
+                <p><strong>Hook</strong>: <strong>Beyond Simple Keyword Matching</strong><br>
+                <em>Google doesn't just match keywords — it knows "movie tickets" and "cinema passes" mean the same thing. This magic? </em><strong><em>Embeddings.</em></strong><em> Like-wise, when you Google "best credit card for rewards," the results aren't just about matching "credit card" and "rewards." Instead, the search engine understands you're looking for a </em><strong><em>high-ROI points program</em></strong><em> or </em><strong><em>cash-back benefits.</em></strong></p>
+
+                <p><em>These numerical fingerprints turn words, images, and sounds into a language machines understand, powering everything from Netflix recommendations to ChatGPT's wit.</em></p>
+
+                <p><strong>Why This Matters</strong>:</p>
+
+                <p>Embeddings are how AI <strong>bridges</strong> the gap between human language and machine logic. Without them, AI would be stuck in a world of keyword bingo, unable to understand <strong>contextual nuance</strong> like "credit risk" vs. "credit line." Embeddings are the secret sauce that makes AI <strong>truly 'get'</strong> your data — unlocking insights in <strong>trading</strong>, <strong>compliance</strong>, <strong>wealth management</strong>, and more.</p>
+
+                <h4>What Are Embeddings?</h4>
+
+                <p><strong>Simple Definition</strong>:</p>
+
+                <p>Embeddings are numerical representations (vectors) of data — like words, images, or sounds — that capture their meaning and relationships. Similar items (e.g., "stock" and "equity") cluster closer in this mathematical space.</p>
+
+                <p><strong>Analogy</strong>: <strong>Plotting Cities</strong></p>
+
+                <p><em>Imagine plotting cities based on </em><strong><em>culture</em></strong><em> and </em><strong><em>language</em></strong><em> rather than pure geography. </em><strong><em>Paris</em></strong><em> and </em><strong><em>Brussels</em></strong><em> end up near each other; </em><strong><em>Tokyo</em></strong><em> and </em><strong><em>São Paulo</em></strong><em> sit far apart. </em><strong><em>Embeddings</em></strong><em> do this for </em><strong><em>financial terms</em></strong><em>, </em><strong><em>documents</em></strong><em>, and </em><strong><em>customer profiles</em></strong><em> — highlighting similarities and differences beyond just matching individual words.</em></p>
+
+                <h4>Key Components</h4>
+
+                <p>Three foundational pillars emerge:</p>
+
+                <p>1. <strong>Vector Representations</strong></p>
+
+                <ul>
+                    <li>Converting data (e.g., "mortgage rates" or "derivative contracts") into <strong>arrays of numbers</strong> (e.g., <code>[0.25, -0.1, 0.7]</code>).</li>
+                </ul>
+
+                <p>2. <strong>Semantic Search</strong></p>
+
+                <ul>
+                    <li>Retrieving <strong>results</strong> based on <strong>meaning</strong>, not just keywords. E.g., finding "retirement investment options" when a user types "401(k) alternatives."</li>
+                </ul>
+
+                <p>3. <strong>Similarity Matching</strong></p>
+
+                <ul>
+                    <li>Measuring how similar two pieces of content are — vital in <strong>detecting related transactions</strong>, <strong>flagging compliance issues</strong>, or <strong>recommending financial products</strong>.</li>
+                </ul>
+
+                <h4>How It Works</h4>
+
+                <p><strong>Step 1: Tokenization</strong></p>
+
+                <p>Break text into words or subwords for processing:</p>
+
+                <ul>
+                    <li><code>"ChatGPT"</code> → <code>["Chat", "G", "PT"]</code></li>
+                    <li><code>"Balance sheet"</code> → <code>["Balance", "sheet"]</code></li>
+                    <li><code>"Buy side analyst report"</code> → <code>["Buy", "side", "analyst", "report"]</code></li>
+                </ul>
+
+                <p><strong>Step 2: Convert to Vectors</strong></p>
+
+                <p>Use <strong>pre-trained models</strong> like <strong>Word2Vec</strong>, <strong>GloVe</strong>, or <strong>BERT</strong>:</p>
+
+                <pre><code>from gensim.models import KeyedVectors  
+model = KeyedVectors.load_word2vec_format('GoogleNews-vectors-negative300.bin', binary=True)  
+king_vector = model['king']  
+# 300-dimensional vector</code></pre>
+
+                <p>For finance-specific tasks, you might load a domain-adapted model (e.g., FinBERT) that understands "yield curve," "bond spreads," and "mortgage-backed securities."</p>
+
+                <p><strong>Step 3: Semantic Relationships</strong></p>
+
+                <p>Math reveals meaning:</p>
+
+                <ul>
+                    <li><code>king - man + woman = queen</code></li>
+                    <li><code>Paris - France + Italy = Rome</code></li>
+                </ul>
+
+                <p>In <strong>banking</strong> terms:</p>
+
+                <ul>
+                    <li><code>bond - interest_rate + inflation = inflation_adjusted_bond</code> (<em>hypothetical example</em>)</li>
+                </ul>
+
+                <p>By <strong>visualizing</strong> these vectors, you'll see <strong>synonyms cluster</strong> (e.g., "loan" and "credit"), while <strong>antonyms</strong> repel (e.g., "profit" and "loss").</p>
+
+                <h3>Real-World Applications</h3>
+
+                <ol>
+                    <li><strong>Recommendation Systems</strong>: Netflix uses embeddings to suggest shows based on your viewing <em>habits</em>, not just genres.</li>
+                    <li><strong>Search Engines</strong>: Google's BERT model improves results by understanding query <em>intent</em> (e.g., "best hiking trails for kids" vs. "extreme hiking").</li>
+                    <li><strong>Investment Recommendation Engines</strong>: Brokerage platforms embed user profiles, portfolio preferences, and news articles to suggest opportunities (e.g., "tech stocks with moderate risk") by finding close matches in vector space.</li>
+                    <li><strong>Anti-Money Laundering (AML)</strong>: Embeddings can represent <strong>transaction descriptions</strong>, <strong>customer histories</strong>, and <strong>geographic data</strong>. Unusual or suspicious patterns (like repeated small deposits to offshore accounts) <strong>stand out</strong> as anomalies.</li>
+                    <li><strong>Document Search & Compliance</strong>: Large institutions handle thousands of <strong>contracts</strong>, <strong>disclosure statements</strong>, and <strong>regulatory filings</strong>. With embeddings, a compliance officer can search semantically (e.g., "show me all documents related to LIBOR transitions"), not just exact matches.</li>
+                </ol>
+
+                <h4>Challenges & Best Practices</h4>
+
+                <p><strong>Pitfalls</strong>:<br>
+                <strong>Out-of-Vocabulary Words</strong>: Rare terms like "Zylithium" get generic vectors.<br>
+                <strong>Bias</strong>: Embeddings trained on biased data inherit stereotypes (e.g., "nurse" → female, "CEO" → male).</p>
+
+                <p><strong>Pro Tips</strong>:<br>
+                <strong>Use Pre-Trained Models</strong>: Start with GloVe, BERT, or OpenAI's embeddings.<br>
+                <strong>Fine-Tune for Domains</strong>: Retrain embeddings on medical texts for healthcare apps.<br>
+                <strong>Dimensionality Reduction</strong>: Tools like PCA or UMAP simplify high-dimensional vectors for visualization.</p>
+
+                <h4>Tools & Resources</h4>
+
+                <ul>
+                    <li>Hugging Face Sentence Transformers: Generate embeddings with minimal code — <strong>try sentence-transformers</strong>/all-MiniLM-L6-v2 for quick results.</li>
+                    <li>TensorFlow Embedding Projector: <strong>Visually explore</strong> embeddings in 3D — great for analysts needing to interpret clustering patterns.</li>
+                    <li>FAISS (Meta): Efficient similarity search for <strong>massive datasets</strong>. Perfect for <strong>large banks analyzing millions </strong>of transactions or documents.</li>
+                </ul>
+
+                <h4>Conclusion</h4>
+
+                <p>Embeddings are the <strong>Rosetta</strong> Stone of AI — translating messy human language into structured math. By mastering them, you unlock smarter search, richer recommendations, and AI that truly <em>understands</em>.</p>
+
+                <p><strong>Next Up</strong>:<br>
+                <em>"Memory Limits: How AI Forgets (and Remembers)"</em> (Article 9). Explore context windows and the art of keeping AI on-task!</p>
+            </div>
+
+            <footer class="article-footer">
+                <p>By <a href="https://medium.com/@vaidyasantosh" target="_blank">Santosh Vaidya</a> on <a href="https://medium.com/p/3e6cc939da02" target="_blank"><time datetime="2025-02-15T17:32:21.080Z">February 15, 2025</time></a>.</p>
+                <p><a href="https://medium.com/@vaidyasantosh/from-words-to-vectors-how-ai-understands-meaning-3e6cc939da02" target="_blank">Canonical link</a></p>
+                <p>Exported from <a href="https://medium.com" target="_blank">Medium</a> on November 7, 2025.</p>
+            </footer>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Santosh Vaidya. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Calculate and display reading time
+        document.addEventListener('DOMContentLoaded', function() {
+            const content = document.querySelector('.article-content').textContent;
+            const wordCount = content.trim().split(/\s+/).length;
+            const readingTime = Math.ceil(wordCount / 200);
+            
+            const readingTimeElement = document.querySelector('.article-reading-time');
+            if (readingTimeElement) {
+                readingTimeElement.textContent = readingTime + ' min read';
+            }
+        });
+    </script>
+</body>
+</html>

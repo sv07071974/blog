@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching Old Models New Tricks: The Power of Fine-Tuning in AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Article-specific layout */
+        .article-container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 32px 0 24px;
+        }
+
+        .article-title {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #292929;
+            margin: 0 0 24px 0;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #757575;
+        }
+
+        .article-author {
+            font-weight: 600;
+            color: #292929;
+        }
+
+        .article-date {
+            font-weight: 500;
+        }
+
+        .article-content {
+            font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #292929;
+        }
+
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            font-family: 'Source Serif Pro', Georgia, Cambria, "Times New Roman", Times, serif;
+            margin: 40px 0 24px 0;
+            line-height: 1.3;
+            color: #292929;
+        }
+
+        .article-content h3 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .article-content h4 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .article-content p {
+            margin-bottom: 32px;
+        }
+
+        .article-content figure {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .article-content figcaption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #757575;
+            font-style: italic;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+        }
+
+        .article-content pre {
+            background-color: #f6f8fa;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 24px 0;
+        }
+
+        .article-content code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+        }
+
+        .back-to-blog {
+            display: inline-block;
+            margin: 40px 0;
+            text-decoration: none;
+            color: #03a87c;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .back-to-blog:hover {
+            color: #018a67;
+        }
+
+        .article-footer {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e6e6e6;
+            text-align: center;
+            font-size: 14px;
+            color: #757575;
+        }
+
+        .article-footer a {
+            color: #03a87c;
+            text-decoration: none;
+        }
+
+        .article-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="site-branding">
+                    <img src="../images/profile.png" alt="Santosh Vaidya" class="site-avatar">
+                    <a href="../index.html" style="text-decoration: none; color: inherit;">
+                        <h1 class="site-title">Santosh Vaidya</h1>
+                        <p class="site-description">Thoughts on technology, AI, and life</p>
+                    </a>
+                </div>
+                <nav class="site-navigation">
+                    <a href="../index.html" class="nav-link active">Articles</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="article-container">
+            <a href="../index.html" class="back-to-blog">← Back to Articles</a>
+            
+            <article class="article-header">
+                <h1 class="article-title">Teaching Old Models New Tricks: The Power of Fine-Tuning in AI</h1>
+                <div class="article-meta">
+                    <span class="article-author">Santosh Vaidya</span>
+                    <span class="article-date">February 7, 2025</span>
+                    <span class="article-reading-time" id="reading-time">12 min read</span>
+                </div>
+            </article>
+
+            <div class="article-content">
+                <p><strong>Fifth Article — Fine-Tuning</strong></p>
+
+                <figure>
+                    <img src="https://cdn-images-1.medium.com/max/800/1*JkOWn_OrEqj8lZmuhxGbFw.png" alt="Fine-Tuning: Turning a General AI Model into Your Domain Specialist">
+                    <figcaption><strong>Fine-Tuning: Turning a General AI Model into Your Domain Specialist</strong></figcaption>
+                </figure>
+
+                <h4>Introduction</h4>
+
+                <p><strong>Hook</strong>:<br>
+                <em>Picture buying a Swiss Army knife and customizing one of its blades into a </em><strong><em>professional corkscrew</em></strong><em> — ready to tackle wine bottles at a moment's notice. That's </em><strong><em>fine-tuning</em></strong><em> in a nutshell: taking a </em><strong><em>general-purpose AI</em></strong><em> model (like GPT-4 or BERT) and tailoring it for your </em><strong><em>unique tasks</em></strong><em> — be it </em><strong><em>medical diagnostics</em></strong><em>, </em><strong><em>legal contract analysis</em></strong><em>, or </em><strong><em>social media content creation</em></strong><em>.</em></p>
+
+                <p><strong>Why This Matters</strong>:</p>
+
+                <p>Pre-trained models are <strong>jacks-of-all-trades</strong>. Fine-tuning transforms them into <strong>domain specialists</strong>:</p>
+
+                <ul>
+                    <li><strong>More Accurate Results</strong> — A GPT-3.5 chatbot becomes better at <strong>medical Q&A</strong> when trained on clinical data.</li>
+                    <li><strong>Faster Deployment</strong> — No need to build an AI from scratch; tap into existing power and adapt.</li>
+                    <li><strong>Cost-Effective</strong> — Leverage massive, pre-trained AI with minimal resource overhead.</li>
+                </ul>
+
+                <p>In an era of Agentic AI, BOTS, <strong>Digital transformation</strong>, banks need AI that goes beyond basic text generation. <strong>Pre-trained models</strong> (like GPT-4 or BERT) are powerful but broad. <strong>Fine-tuning</strong> them with <strong>banking datasets </strong>ensures:</p>
+
+                <ol>
+                    <li><strong>Greater Accuracy</strong> in tasks like <strong>loan underwriting</strong> or <strong>risk scoring</strong>.</li>
+                    <li><strong>Faster Time-to-Market</strong> for AI-driven products — no need to build models from scratch.</li>
+                    <li><strong>Cost Efficiency</strong> — leverage existing AI investments rather than running massive training jobs.</li>
+                </ol>
+
+                <h4>What Is Fine-Tuning?</h4>
+
+                <p><strong>Simple Definition</strong>:<br>
+                Fine-tuning is the process of adapting a pre-trained AI model to perform specialized tasks by training it further on a smaller, domain-specific dataset.</p>
+
+                <p><strong>Analogy</strong>:<br>
+                <em>Think of it like hiring a multilingual tour guide (the pre-trained model) and teaching them the slang of your hometown (your data). Now they're not just fluent — they're local experts.</em></p>
+
+                <h4>Key Components</h4>
+
+                <p>We focus on three main pillars:</p>
+
+                <ol>
+                    <li><strong>Model Adaptation</strong>: Adjust the model's <strong>layers and weights</strong> to prioritize your task (e.g., legal contract analysis).</li>
+                    <li><strong>Dataset Preparation</strong>: Collect, clean, and label <strong>high-quality examples</strong> that reflect your domain.</li>
+                    <li><strong>Domain Specialization</strong>: Steer outputs toward <strong>banking use cases</strong> like <strong>fraud detection</strong> or <strong>risk modeling</strong>.</li>
+                </ol>
+
+                <h4>How It Works</h4>
+
+                <h4>Step 1: Choose a Base Model</h4>
+
+                <ol>
+                    <li><strong>GPT-3.5 or GPT-4</strong> or Deepseek → Great for <strong>text generation</strong> tasks (e.g., drafting customer correspondence, summarizing loan documents).</li>
+                    <li><strong>BERT / DistilBERT</strong> → Excellent for <strong>classification tasks</strong> (e.g., predicting credit risk, classifying transaction types).</li>
+                    <li><strong>FinBERT</strong> or <strong>Financial Transformers</strong> → Already specialized in financial language, requiring <strong>fewer</strong> domain adjustments.</li>
+                </ol>
+
+                <p><strong>Rule of Thumb</strong>: Start with an <strong>architecture</strong> that aligns best with your <strong>use cases and objective</strong> — whether it's text classification or advanced language generation.</p>
+
+                <h4>Step 2: Prepare Your Dataset</h4>
+
+                <ol>
+                    <li><strong>Data Collection</strong>:<br>
+                    <strong>Loan Applications</strong>: With labels like <em>approved</em>, <em>pending</em>, or <em>rejected</em>.<br>
+                    <strong>Transaction Logs</strong>: Annotated for <em>fraudulent</em> vs. <em>legitimate</em>.<br>
+                    <strong>Customer Chat Logs</strong>: Mark sentiments as <em>positive</em>, <em>neutral</em>, or <em>negative</em>.</li>
+                    <li><strong>Cleaning & Labeling:<br>
+                    </strong>Remove <strong>personally identifiable information (PII)</strong> for compliance.<br>
+                    Ensure consistent labeling standards (e.g., "fraud" vs. "possible fraud").</li>
+                </ol>
+
+                <p><strong>Example CSV for Sentiment Analysis of Customer Support Chats</strong>:</p>
+
+                <pre><code>text, label
+"I love how quickly my issue was resolved!", positive
+"Your fees are too high and customer service was unhelpful!", negative</code></pre>
+
+                <p>Pro Tip: If your banking datasets are small, use data augmentation (e.g., paraphrasing dialogues, adding synonyms) while maintaining confidentiality and compliance.</p>
+
+                <h4>Step 3: Modify the Model</h4>
+
+                <ol>
+                    <li>Freeze early layers (retain general knowledge).</li>
+                    <li>Retrain later layers on your data:</li>
+                </ol>
+
+                <pre><code>from transformers import Trainer, TrainingArguments
+
+training_args = TrainingArguments(
+  output_dir="./results",
+  num_train_epochs=3,
+  per_device_train_batch_size=16,
+  evaluation_strategy="epoch"
+)
+
+trainer = Trainer(
+  model=model,
+  args=training_args,
+  train_dataset=train_dataset,
+  eval_dataset=val_dataset
+)
+
+trainer.train()</code></pre>
+
+                <p><strong>Key Parameters:</strong> Adjust epochs and learning rate based on validation performance. Stop early to avoid overfitting to niche banking data.</p>
+
+                <h4>Step 4: Evaluate and Iterate</h4>
+
+                <ol>
+                    <li><strong>Validation Set</strong>: Use a <strong>held-out</strong> subset of data (e.g., <strong>loan applications</strong> from different branches or times of year).</li>
+                    <li><strong>Metrics</strong>: For approval classification, measure <strong>accuracy</strong>, <strong>precision</strong>, <strong>recall</strong>, or <strong>ROC-AUC</strong> to evaluate model reliability.</li>
+                </ol>
+
+                <p><strong>Example</strong>: If the model incorrectly flags a significant number of legitimate loan applications as <strong>high-risk</strong>, you may need to adjust <strong>class weights</strong> or <strong>data balance</strong>.</p>
+
+                <h3>Real-World Applications</h3>
+
+                <ul>
+                    <li><strong>Healthcare</strong>: Fine-tune BioBERT to extract cancer stages from medical notes.</li>
+                    <li><strong>E-Commerce</strong>: Train CLIP to tag products with "summer vibes" or "office chic."</li>
+                    <li><strong>Financial Document Summarization</strong>: Condense <strong>compliance documents</strong> (Basel III, Dodd-Frank) into <strong>key highlights</strong> to save analysts hours.</li>
+                    <li><strong>Robo-Advisory Services</strong>: Tailor a <strong>language model</strong> to recommend financial products based on customer profiles and risk tolerance.</li>
+                </ul>
+
+                <h4>Challenges & Best Practices</h4>
+
+                <h4>Pitfalls</h4>
+
+                <p><strong>Overfitting:</strong> If your dataset is small or overly specialized, the model may fail to generalize.</p>
+
+                <p><strong>Compliance & Data Privacy:</strong> In banking, data must be anonymized and securely stored.</p>
+
+                <p><strong>Data Scarcity:</strong> Fine-tuning a legal model? 100 examples won't cut it — aim for 10,000+.</p>
+
+                <h4>Pro Tips</h4>
+
+                <ul>
+                    <li><strong>Start with a Financial Transformer</strong>: Models like <strong>FinBERT</strong> already know financial language and reduce domain gaps.</li>
+                    <li><strong>Layer Freezing</strong>: Preserve broad linguistic knowledge by freezing early layers and fine-tuning later ones.</li>
+                    <li><strong>Bias Monitoring</strong>: Ensure your training data <strong>represents</strong> all customer segments to avoid <strong>discriminatory AI</strong> decisions.</li>
+                </ul>
+
+                <h3>Tools & Resources</h3>
+
+                <ul>
+                    <li><strong>Hugging Face</strong>: Hub for pre-trained models and fine-tuning scripts.</li>
+                    <li><strong>TensorFlow Hub / PyTorch Lightning</strong>: Frameworks that simplify model adaptation.</li>
+                    <li><strong>Weights & Biases</strong>: Track training metrics and hyperparameters.</li>
+                </ul>
+
+                <h3>Conclusion</h3>
+
+                <p>Fine-tuning is the bridge between generic AI and your unique needs. With the right data and tools, you can turn a jack-of-all-trades model into a specialist — no PhD required. The <strong>financial sector</strong> stands to gain unmatched <strong>efficiency</strong> and <strong>customer satisfaction</strong> through specialized, fine-tuned models — without reinventing the AI wheel.</p>
+
+                <p><strong>Next Up</strong>:<br>
+                <em>"Keeping AI Safe, Fair, and Clean"</em> (Article 6). Learn how content filtering protects users from harmful outputs!</p>
+
+                <h3>Call-to-Action</h3>
+
+                <p><em>Have you fine-tuned a model for a quirky or critical task? Share your wins (or disasters!) in the comments — let's geek out together.</em></p>
+            </div>
+
+            <footer class="article-footer">
+                <p>By <a href="https://medium.com/@vaidyasantosh" target="_blank">Santosh Vaidya</a> on <a href="https://medium.com/p/9294fe0632c6" target="_blank"><time datetime="2025-02-07T20:11:34.205Z">February 7, 2025</time></a>.</p>
+                <p><a href="https://medium.com/@vaidyasantosh/teaching-old-models-new-tricks-the-power-of-fine-tuning-in-ai-9294fe0632c6" target="_blank">Canonical link</a></p>
+                <p>Exported from <a href="https://medium.com" target="_blank">Medium</a> on November 7, 2025.</p>
+            </footer>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Santosh Vaidya. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Calculate and display reading time
+        document.addEventListener('DOMContentLoaded', function() {
+            const content = document.querySelector('.article-content').textContent;
+            const wordCount = content.trim().split(/\s+/).length;
+            const readingTime = Math.ceil(wordCount / 200);
+            
+            const readingTimeElement = document.querySelector('.article-reading-time');
+            if (readingTimeElement) {
+                readingTimeElement.textContent = readingTime + ' min read';
+            }
+        });
+    </script>
+</body>
+</html>
